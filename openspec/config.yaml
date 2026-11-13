@@ -1,0 +1,58 @@
+schema: spec-driven
+
+context: |
+  The project is a basic RAG (Retrieval-Augmented Generation) system.
+  The architecture must be modular to allow for future expansion (clearly separate the logic for: data loading, vectorization/database, retrieval, and generation).
+  Programming language: Python.
+  Code documentation, variable names, and OpenSpec artifacts must be written in English.
+  At this stage, we focus on simplicity - use a local vector database (e.g., ChromaDB/FAISS) and basic chunking methods.
+
+rules:
+  proposal:
+    - Always propose the simplest possible path to achieve the goal (MVP).
+    - Clearly state what is out of scope for a given stage.
+  tasks:
+    - Break work down into very small, atomic steps (maximum 1-2 files edited per task).
+    - Every implementation task must include writing a basic unit test.
+  spec:
+    - Define interfaces and data structures between RAG modules before writing the actual logic.
+
+operations:
+  apply:
+    guidance:
+      - Before finishing the implementation, ensure all new dependencies are added to the requirements.txt file.
+      - Run tests after every code change.
+  archive:
+    guidance:
+      - In the summary, briefly describe which RAG component (e.g., chunking, retriever) was completed and how it fits into the overall system.
+
+# Project context (optional)
+# Add only constraints that should guide OpenSpec artifacts and workflows.
+# Include constraints an agent cannot infer by reading the code.
+# Keep general project documentation and discoverable codebase facts out.
+# Example:
+#   context: |
+#     Designs and tasks must cover Windows, macOS, and Linux
+#     Write all artifacts in Spanish
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing
