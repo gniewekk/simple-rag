@@ -2,7 +2,7 @@
 
 ## 1. Project setup
 
-- [ ] 1.1 Create `requirements.txt` (`chromadb`, `sentence-transformers`, `openai`, `python-dotenv`, `pytest`) and add `.chroma/`, `.env`, `__pycache__/`, `.venv/` to `.gitignore`; verify `pip install -r requirements.txt` succeeds in a fresh virtualenv
+- [ ] 1.1 Create `requirements.txt` (`chromadb`, `sentence-transformers`, `openai`, `python-dotenv`) and `requirements-dev.txt` (`-r requirements.txt`, `pytest`, `ruff`), and add `.chroma/`, `.env`, `__pycache__/`, `.venv/` to `.gitignore`; verify `pip install -r requirements-dev.txt` succeeds in a fresh virtualenv
 - [ ] 1.2 Create empty `simple_rag/__init__.py` and `tests/conftest.py` that registers a `slow` marker skipped unless `--runslow` is passed; verify `pytest` runs and reports no tests collected without errors
 
 ## 2. Shared data structures and interfaces
