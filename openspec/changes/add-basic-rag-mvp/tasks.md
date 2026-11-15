@@ -4,11 +4,11 @@
 
 - [x] 1.1 Confirm the existing `requirements.txt` (`chromadb`, `sentence-transformers`, `openai`, `python-dotenv`) and `requirements-dev.txt` (`-r requirements.txt`, `pytest`, `ruff`) are complete, editing only these two files if needed; verify `pip install -r requirements-dev.txt` succeeds in a fresh virtualenv
 - [x] 1.2 Create `simple_rag/__init__.py` (package docstring only) and `tests/test_package.py`; verify the test imports `simple_rag` and `pytest` passes
-- [ ] 1.3 Create `tests/conftest.py` that adds a `--runslow` option and skips tests marked `slow` unless it is passed, plus `tests/test_markers.py` with one `slow`-marked test; verify `pytest` reports it skipped and `pytest --runslow` runs it
+- [x] 1.3 Create `tests/conftest.py` that adds a `--runslow` option and skips tests marked `slow` unless it is passed, plus `tests/test_markers.py` with one `slow`-marked test; verify `pytest` reports it skipped and `pytest --runslow` runs it
 
 ## 2. Shared data structures and interfaces
 
-- [ ] 2.1 Implement `simple_rag/models.py` with the `Document`, `Chunk`, `RetrievedChunk`, `Answer` frozen dataclasses and the `RagError`/`LoaderError`/`ConfigError`/`GenerationError` hierarchy, plus `tests/test_models.py`; verify tests confirm the fields and that instances are immutable
+- [x] 2.1 Implement `simple_rag/models.py` with the `Document`, `Chunk`, `RetrievedChunk`, `Answer` frozen dataclasses and the `RagError`/`LoaderError`/`ConfigError`/`GenerationError` hierarchy, plus `tests/test_models.py`; verify tests confirm the fields and that instances are immutable
 - [ ] 2.2 Implement `simple_rag/interfaces.py` with the `Embedder`, `VectorStore` and `LLMClient` Protocols, plus `tests/test_interfaces.py`; verify a minimal fake class for each passes an `isinstance` check against a `runtime_checkable` Protocol
 - [ ] 2.3 Implement `tests/fakes.py` (`FakeEmbedder` bag-of-words hashing, `InMemoryVectorStore`, `FakeLLM` that records prompts) and `tests/test_fakes.py`; verify that `FakeEmbedder` is deterministic, that texts sharing words score higher than unrelated ones, and that `InMemoryVectorStore` upserts by ID
 
