@@ -45,7 +45,10 @@ def test_answer_fields():
     [
         (Document(text="t", metadata={}), "text"),
         (Chunk(id="i", text="t", metadata={}), "id"),
-        (RetrievedChunk(chunk=Chunk(id="i", text="t", metadata={}), score=1.0), "score"),
+        (
+            RetrievedChunk(chunk=Chunk(id="i", text="t", metadata={}), score=1.0),
+            "score",
+        ),
         (Answer(text="t", sources=[]), "text"),
     ],
 )

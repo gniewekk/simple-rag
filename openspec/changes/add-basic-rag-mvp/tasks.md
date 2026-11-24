@@ -9,18 +9,18 @@
 ## 2. Shared data structures and interfaces
 
 - [x] 2.1 Implement `simple_rag/models.py` with the `Document`, `Chunk`, `RetrievedChunk`, `Answer` frozen dataclasses and the `RagError`/`LoaderError`/`ConfigError`/`GenerationError` hierarchy, plus `tests/test_models.py`; verify tests confirm the fields and that instances are immutable
-- [ ] 2.2 Implement `simple_rag/interfaces.py` with the `Embedder`, `VectorStore` and `LLMClient` Protocols, plus `tests/test_interfaces.py`; verify a minimal fake class for each passes an `isinstance` check against a `runtime_checkable` Protocol
-- [ ] 2.3 Implement `tests/fakes.py` (`FakeEmbedder` bag-of-words hashing, `InMemoryVectorStore`, `FakeLLM` that records prompts) and `tests/test_fakes.py`; verify that `FakeEmbedder` is deterministic, that texts sharing words score higher than unrelated ones, and that `InMemoryVectorStore` upserts by ID
+- [x] 2.2 Implement `simple_rag/interfaces.py` with the `Embedder`, `VectorStore` and `LLMClient` Protocols, plus `tests/test_interfaces.py`; verify a minimal fake class for each passes an `isinstance` check against a `runtime_checkable` Protocol
+- [x] 2.3 Implement `tests/fakes.py` (`FakeEmbedder` bag-of-words hashing, `InMemoryVectorStore`, `FakeLLM` that records prompts) and `tests/test_fakes.py`; verify that `FakeEmbedder` is deterministic, that texts sharing words score higher than unrelated ones, and that `InMemoryVectorStore` upserts by ID
 
 ## 3. Document loading
 
-- [ ] 3.1 Implement `load_directory` in `simple_rag/loader.py` with `tests/test_loader.py`; verify tests cover the scenarios in `specs/document-loading/spec.md`: recursive `.txt`/`.md` loading in path order, unsupported files ignored, empty files skipped, and a `LoaderError` naming a missing path
+- [x] 3.1 Implement `load_directory` in `simple_rag/loader.py` with `tests/test_loader.py`; verify tests cover the scenarios in `specs/document-loading/spec.md`: recursive `.txt`/`.md` loading in path order, unsupported files ignored, empty files skipped, and a `LoaderError` naming a missing path
 
 ## 4. Text chunking
 
-- [ ] 4.1 Implement parameter validation in `CharacterSplitter` (`simple_rag/splitter.py`) with `tests/test_splitter.py`; verify that invalid `chunk_size`/`chunk_overlap` combinations raise `ValueError`
-- [ ] 4.2 Implement the sliding-window `split(docs)` with inherited metadata and `chunk_index`, extending `tests/test_splitter.py`; verify the 25-character, size 10, overlap 2 example and the short-document case
-- [ ] 4.3 Add sha256-based stable chunk IDs in `simple_rag/splitter.py`, extending `tests/test_splitter.py`; verify that splitting twice gives identical IDs and that IDs are unique across two documents
+- [x] 4.1 Implement parameter validation in `CharacterSplitter` (`simple_rag/splitter.py`) with `tests/test_splitter.py`; verify that invalid `chunk_size`/`chunk_overlap` combinations raise `ValueError`
+- [x] 4.2 Implement the sliding-window `split(docs)` with inherited metadata and `chunk_index`, extending `tests/test_splitter.py`; verify the 25-character, size 10, overlap 2 example and the short-document case
+- [x] 4.3 Add sha256-based stable chunk IDs in `simple_rag/splitter.py`, extending `tests/test_splitter.py`; verify that splitting twice gives identical IDs and that IDs are unique across two documents
 
 ## 5. Embedding
 
