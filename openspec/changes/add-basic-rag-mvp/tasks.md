@@ -24,18 +24,18 @@
 
 ## 5. Embedding
 
-- [ ] 5.1 Implement `SentenceTransformerEmbedder` in `simple_rag/embedder.py` with `tests/test_embedder.py`; verify, with the model constructor mocked, that `embed([])` returns `[]` and outputs are converted to `list[list[float]]` in input order
-- [ ] 5.2 Add a `@pytest.mark.slow` test in `tests/test_embedder.py` that loads `all-MiniLM-L6-v2`; verify `pytest --runslow -k embedder` passes, with equal-length deterministic vectors
+- [x] 5.1 Implement `SentenceTransformerEmbedder` in `simple_rag/embedder.py` with `tests/test_embedder.py`; verify, with the model constructor mocked, that `embed([])` returns `[]` and outputs are converted to `list[list[float]]` in input order
+- [x] 5.2 Add a `@pytest.mark.slow` test in `tests/test_embedder.py` that loads `all-MiniLM-L6-v2`; verify `pytest --runslow -k embedder` passes, with equal-length deterministic vectors
 
 ## 6. Vector store
 
-- [ ] 6.1 Implement `ChromaVectorStore.add` and `count` (cosine collection, upsert, length check) in `simple_rag/vector_store.py` with `tests/test_vector_store.py` on `tmp_path`; verify the count after an add, no duplicates on re-add, and an error with nothing stored on length mismatch
-- [ ] 6.2 Implement `ChromaVectorStore.query` returning `RetrievedChunk` with `score = 1 - distance`, extending `tests/test_vector_store.py`; verify descending-score top-k, fewer-than-k, and empty-store cases
-- [ ] 6.3 Add a persistence test to `tests/test_vector_store.py` that reopens the store on the same directory; verify the previously added chunks are returned
+- [x] 6.1 Implement `ChromaVectorStore.add` and `count` (cosine collection, upsert, length check) in `simple_rag/vector_store.py` with `tests/test_vector_store.py` on `tmp_path`; verify the count after an add, no duplicates on re-add, and an error with nothing stored on length mismatch
+- [x] 6.2 Implement `ChromaVectorStore.query` returning `RetrievedChunk` with `score = 1 - distance`, extending `tests/test_vector_store.py`; verify descending-score top-k, fewer-than-k, and empty-store cases
+- [x] 6.3 Add a persistence test to `tests/test_vector_store.py` that reopens the store on the same directory; verify the previously added chunks are returned
 
 ## 7. Retrieval
 
-- [ ] 7.1 Implement `Retriever` in `simple_rag/retriever.py` with `tests/test_retriever.py` using `FakeEmbedder` and `InMemoryVectorStore`; verify that the Paris chunk ranks first, `top_k` is respected (default 4), and a blank question raises `ValueError` without querying the store
+- [x] 7.1 Implement `Retriever` in `simple_rag/retriever.py` with `tests/test_retriever.py` using `FakeEmbedder` and `InMemoryVectorStore`; verify that the Paris chunk ranks first, `top_k` is respected (default 4), and a blank question raises `ValueError` without querying the store
 
 ## 8. Answer generation
 
