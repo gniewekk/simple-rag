@@ -36,7 +36,9 @@ def test_relevant_chunk_ranks_first():
 
 def test_results_are_ordered_by_descending_score():
     embedder = FakeEmbedder()
-    store = make_store(embedder, [make_chunk(str(i), f"chunk number {i}") for i in range(10)])
+    store = make_store(
+        embedder, [make_chunk(str(i), f"chunk number {i}") for i in range(10)]
+    )
 
     results = Retriever(embedder, store).retrieve("chunk number 3")
 
@@ -46,7 +48,9 @@ def test_results_are_ordered_by_descending_score():
 
 def test_custom_top_k_is_respected():
     embedder = FakeEmbedder()
-    store = make_store(embedder, [make_chunk(str(i), f"chunk number {i}") for i in range(10)])
+    store = make_store(
+        embedder, [make_chunk(str(i), f"chunk number {i}") for i in range(10)]
+    )
 
     results = Retriever(embedder, store, top_k=2).retrieve("chunk")
 
@@ -55,7 +59,9 @@ def test_custom_top_k_is_respected():
 
 def test_top_k_defaults_to_four():
     embedder = FakeEmbedder()
-    store = make_store(embedder, [make_chunk(str(i), f"chunk number {i}") for i in range(10)])
+    store = make_store(
+        embedder, [make_chunk(str(i), f"chunk number {i}") for i in range(10)]
+    )
     retriever = Retriever(embedder, store)
 
     assert retriever.top_k == 4

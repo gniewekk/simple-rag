@@ -26,18 +26,21 @@ Frozen dataclasses, no logic:
 @dataclass(frozen=True)
 class Document:
     text: str
-    metadata: dict[str, Any]          # always contains "source"
+    metadata: dict[str, Any]  # always contains "source"
+
 
 @dataclass(frozen=True)
 class Chunk:
     id: str
     text: str
-    metadata: dict[str, Any]          # parent metadata + "chunk_index"
+    metadata: dict[str, Any]  # parent metadata + "chunk_index"
+
 
 @dataclass(frozen=True)
 class RetrievedChunk:
     chunk: Chunk
-    score: float                      # higher = more similar
+    score: float  # higher = more similar
+
 
 @dataclass(frozen=True)
 class Answer:
@@ -55,10 +58,12 @@ Interfaces are `typing.Protocol`s, so fakes need no inheritance:
 class Embedder(Protocol):
     def embed(self, texts: list[str]) -> list[list[float]]: ...
 
+
 class VectorStore(Protocol):
     def add(self, chunks: list[Chunk], embeddings: list[list[float]]) -> None: ...
     def query(self, embedding: list[float], k: int) -> list[RetrievedChunk]: ...
     def count(self) -> int: ...
+
 
 class LLMClient(Protocol):
     def complete(self, prompt: str) -> str: ...

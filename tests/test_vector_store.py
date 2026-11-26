@@ -5,7 +5,9 @@ from simple_rag.models import Chunk
 from simple_rag.vector_store import ChromaVectorStore
 
 
-def make_chunk(chunk_id: str, text: str, source: str = "a.txt", index: int = 0) -> Chunk:
+def make_chunk(
+    chunk_id: str, text: str, source: str = "a.txt", index: int = 0
+) -> Chunk:
     return Chunk(
         id=chunk_id,
         text=text,
