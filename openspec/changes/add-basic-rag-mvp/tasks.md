@@ -45,14 +45,14 @@
 
 ## 9. Configuration
 
-- [ ] 9.1 Implement `Config` and `load_config()` in `simple_rag/config.py` (env vars, `.env` via `python-dotenv`, defaults 1000/200/4/`./.chroma`) with `tests/test_config.py`; verify the defaults, an env override (`chunk_size=500`), and that a missing API key is only reported when the LLM settings are requested
+- [x] 9.1 Implement `Config` and `load_config()` in `simple_rag/config.py` (env vars, `.env` via `python-dotenv`, defaults 1000/200/4/`./.chroma`) with `tests/test_config.py`; verify the defaults, an env override (`chunk_size=500`), and that a missing API key is only reported when the LLM settings are requested
 
 ## 10. Pipeline and CLI
 
-- [ ] 10.1 Implement `RagPipeline.ingest` and `ask` in `simple_rag/pipeline.py` with `tests/test_pipeline.py` using the fakes; verify the ingest counts, idempotent re-ingest, and that `ask` passes the relevant chunk to the LLM and returns its source
-- [ ] 10.2 Add the `build_pipeline(config)` factory to `simple_rag/pipeline.py`, extending `tests/test_pipeline.py`; verify, with adapters mocked, that the config values reach the splitter, store, retriever and LLM client
-- [ ] 10.3 Implement the `argparse` CLI in `simple_rag/__main__.py` with `tests/test_cli.py`; verify that `ingest` and `ask` print the expected output with exit code 0 (pipeline mocked), and that a missing directory or empty question prints `error: ...` to stderr with exit code 1
-- [ ] 10.4 Write `README.md` covering setup, `.env` variables, and the `ingest`/`ask` commands (including an Ollama example); verify the documented commands run as written
+- [x] 10.1 Implement `RagPipeline.ingest` and `ask` in `simple_rag/pipeline.py` with `tests/test_pipeline.py` using the fakes; verify the ingest counts, idempotent re-ingest, and that `ask` passes the relevant chunk to the LLM and returns its source
+- [x] 10.2 Add the `build_pipeline(config)` factory to `simple_rag/pipeline.py`, extending `tests/test_pipeline.py`; verify, with adapters mocked, that the config values reach the splitter, store, retriever and LLM client
+- [x] 10.3 Implement the `argparse` CLI in `simple_rag/__main__.py` with `tests/test_cli.py`; verify that `ingest` and `ask` print the expected output with exit code 0 (pipeline mocked), and that a missing directory or empty question prints `error: ...` to stderr with exit code 1
+- [x] 10.4 Write `README.md` covering setup, `.env` variables, and the `ingest`/`ask` commands (including an Ollama example); verify the documented commands run as written
 
 ## 11. Integration check
 
