@@ -45,7 +45,7 @@
 
 ## 9. Configuration
 
-- [ ] 9.1 Implement `Config` and `load_config()` in `simple_rag/config.py` (env vars, `.env` via `python-dotenv`, defaults 1000/200/4/`./.chroma`) with `tests/test_config.py`; verify the defaults, an env override (`chunk_size=500`), and that a missing API key is only reported when the LLM settings are requested
+- [x] 9.1 Implement `Config` and `load_config()` in `simple_rag/config.py` (env vars, `.env` via `python-dotenv`, defaults 1000/200/4/`./.chroma`) with `tests/test_config.py`; verify the defaults, an env override (`chunk_size=500`), and that a missing API key is only reported when the LLM settings are requested
 
 ## 10. Pipeline and CLI
 
