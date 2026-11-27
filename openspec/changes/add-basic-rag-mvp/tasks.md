@@ -39,9 +39,9 @@
 
 ## 8. Answer generation
 
-- [ ] 8.1 Implement the prompt builder and `Generator.generate` in `simple_rag/generator.py` with `tests/test_generator.py` using `FakeLLM`; verify that the prompt contains the question, chunk texts, sources and the grounding instruction, sources are deduplicated in order, and empty context returns the fallback without calling the LLM
-- [ ] 8.2 Add error wrapping to `Generator` (any LLM exception becomes a `GenerationError`), extending `tests/test_generator.py`; verify that a raising fake LLM produces a `GenerationError` that mentions the failed request
-- [ ] 8.3 Implement `OpenAIChatClient` in `simple_rag/llm_client.py` with `tests/test_llm_client.py`; verify, with the `openai.OpenAI` client mocked, that `base_url`, `api_key`, `model` and `temperature=0` are passed and the message content is returned
+- [x] 8.1 Implement the prompt builder and `Generator.generate` in `simple_rag/generator.py` with `tests/test_generator.py` using `FakeLLM`; verify that the prompt contains the question, chunk texts, sources and the grounding instruction, sources are deduplicated in order, and empty context returns the fallback without calling the LLM
+- [x] 8.2 Add error wrapping to `Generator` (any LLM exception becomes a `GenerationError`), extending `tests/test_generator.py`; verify that a raising fake LLM produces a `GenerationError` that mentions the failed request
+- [x] 8.3 Implement `OpenAIChatClient` in `simple_rag/llm_client.py` with `tests/test_llm_client.py`; verify, with the `openai.OpenAI` client mocked, that `base_url`, `api_key`, `model` and `temperature=0` are passed and the message content is returned
 
 ## 9. Configuration
 
