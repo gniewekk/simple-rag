@@ -15,6 +15,7 @@ We need a working, end-to-end Retrieval-Augmented Generation (RAG) baseline: ing
 - Add a minimal command-line interface: `python -m simple_rag ingest <dir>` and `python -m simple_rag ask "<question>"`.
 - Add configuration through environment variables or a `.env` file: model names, chunking parameters, `top_k`, the Chroma persistence directory, and the LLM base URL and API key.
 - Add `requirements.txt` and a `pytest` test suite with unit tests for each component. Tests use fake embedders and a fake LLM, so no network or model downloads are needed.
+- Add a sample text corpus, a small reference Q&A dataset, and a RAG evaluation script (using `ragas` or `deepeval`) to measure retrieval and generation quality end-to-end.
 
 ## Capabilities
 
@@ -26,6 +27,7 @@ We need a working, end-to-end Retrieval-Augmented Generation (RAG) baseline: ing
 - `retrieval`: Return the top-k chunks most relevant to a question.
 - `answer-generation`: Produce an answer grounded in the retrieved context, with source references, via an LLM.
 - `rag-pipeline`: Orchestrate the ingest and ask flows and expose them through the CLI.
+- `rag-evaluation`: Provide a sample text corpus, reference Q&A dataset, and RAG evaluation script (`ragas` or `deepeval`) to measure retrieval and generation quality.
 
 ### Modified Capabilities
 <!-- None: greenfield project. -->
@@ -41,6 +43,7 @@ We need a working, end-to-end Retrieval-Augmented Generation (RAG) baseline: ing
 | Config | `python-dotenv` + a dataclass | Minimal, no framework |
 | CLI | `argparse` (stdlib) | No extra dependency |
 | Tests | `pytest` | Standard, simple |
+| Evaluation | `ragas` or `deepeval` | Measure RAG retrieval and generation quality (faithfulness, relevancy, context precision/recall) |
 
 We deliberately use no orchestration framework (LangChain, LlamaIndex). Each component is small enough to write directly, and owning the interfaces keeps the code modular and easy to follow.
 
@@ -52,12 +55,12 @@ We deliberately use no orchestration framework (LangChain, LlamaIndex). Each com
 - Conversation memory and multi-turn chat.
 - Streaming responses, web UI, and REST API.
 - Incremental re-indexing, deduplication, and deleting documents from the store.
-- Evaluation harness, observability, authentication, and multi-user support.
+- Observability, authentication, and multi-user support.
 - Alternative vector stores such as FAISS (the interface allows adding them later).
 
 ## Impact
 
-- New code: `simple_rag/` package (`loader.py`, `splitter.py`, `embedder.py`, `vector_store.py`, `retriever.py`, `generator.py`, `pipeline.py`, `models.py`, `config.py`, `__main__.py`) and `tests/`.
-- New dependencies: `chromadb`, `sentence-transformers`, `openai`, `python-dotenv`, `pytest`.
+- New code: `simple_rag/` package (`loader.py`, `splitter.py`, `embedder.py`, `vector_store.py`, `retriever.py`, `generator.py`, `pipeline.py`, `models.py`, `config.py`, `__main__.py`), `tests/`, and `eval/` (sample corpus, reference dataset, and evaluation script).
+- New dependencies: `chromadb`, `sentence-transformers`, `openai`, `python-dotenv`, `pytest`, plus `ragas` or `deepeval` for evaluation.
 - Runtime: the embedding model is downloaded on first use. The `ask` command needs a reachable LLM endpoint (an OpenAI API key or a local OpenAI-compatible server). Ingestion works fully offline once the model is cached.
 - Local state: the Chroma database is written to a configurable directory (default `./.chroma`), which should be git-ignored.
