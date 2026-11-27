@@ -119,6 +119,7 @@ The API key is checked lazily: only `ask` (which builds `OpenAIChatClient`) requ
 - `tests/fakes.py` provides `FakeEmbedder` (a deterministic bag-of-words hashing vectorizer, so texts sharing words are similar, which is enough for the "relevant chunk ranks first" scenario), `InMemoryVectorStore`, and `FakeLLM` (records prompts and returns a canned answer).
 - `ChromaVectorStore` tests use the real `chromadb` on `tmp_path`. They are offline and fast.
 - `SentenceTransformerEmbedder` gets a single test marked `@pytest.mark.slow` (it downloads the model), which is skipped by default.
+- End-to-end integration and quality evaluation use a small sample corpus of `.txt`/`.md` files (e.g. `eval/corpus/`) paired with a reference Q&A dataset (e.g. `eval/dataset.json`). An evaluation script (e.g. `eval/evaluate.py`) integrates a RAG evaluation framework (`ragas` or `deepeval`), runs each question through `build_pipeline(load_config())` (collecting retrieved contexts via `pipeline.retriever.retrieve` and generated answers via `pipeline.generator.generate`), and reports core RAG metrics (faithfulness, answer relevancy, context precision/recall) against a reachable LLM endpoint.
 
 ## Risks / Trade-offs
 
