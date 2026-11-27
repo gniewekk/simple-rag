@@ -1,0 +1,27 @@
+Helios-V4 Autonomous Mobile Robot — Technical Specifications
+
+Model: Helios-V4
+Current Stable Firmware: 3.8.2
+
+Physical and Load Capacity
+- Maximum payload capacity: 450 kg
+- Maximum travel speed (unloaded): 2.4 m/s
+- Maximum travel speed (fully loaded): 1.6 m/s
+- Footprint: 1180 mm x 820 mm x 340 mm
+- Operating temperature range: -5 C to 45 C
+
+Power and Charging
+- Battery chemistry: Lithium iron phosphate (LiFePO4), 48V 60Ah
+- Continuous operating runtime per charge: 14 hours under standard warehouse load
+- Full recharge time (0% to 100%): 75 minutes using the Dock-Fast 48V inductive charger
+- Opportunistic top-up: 15 minutes of docking adds approximately 3 hours of runtime
+
+Navigation and Safety Sensors
+- Primary localization: Dual 3D LiDAR scanners (front-left and rear-right corners)
+- Obstacle detection: Four stereo depth cameras providing 360-degree short-range coverage
+- Safety bumpers: Pressure-sensitive pneumatic strips on all four sides
+- Emergency stop: Dual-channel hardware E-stop buttons with a 0.2-second braking response
+
+Connectivity
+- Fleet communication: Wi-Fi 6E with automatic fallback to private 5G LTE
+- Local diagnostics port: Sealed USB-C service interface behind the rear maintenance panel

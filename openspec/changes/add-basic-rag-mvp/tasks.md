@@ -56,7 +56,7 @@
 
 ## 11. Integration check
 
-- [ ] 11.1 Create a sample corpus folder (e.g. `eval/corpus/`) containing several `.txt`/`.md` text files with distinct, verifiable facts to test the RAG pipeline, along with a small set of evaluation questions and expected reference answers (e.g. `eval/dataset.json`)
+- [x] 11.1 Create a sample corpus folder (e.g. `eval/corpus/`) containing several `.txt`/`.md` text files with distinct, verifiable facts to test the RAG pipeline, along with a small set of evaluation questions and expected reference answers (e.g. `eval/dataset.json`)
 - [ ] 11.2 Run an end-to-end CLI smoke check: execute `python -m simple_rag ingest <sample_dir>` on the sample corpus, then `python -m simple_rag ask "<question>"` against a reachable LLM endpoint; verify the answer is grounded in and cites the expected sample file, and that `pytest` and `pytest --runslow` pass in full
 - [ ] 11.3 Implement RAG evaluation using a dedicated framework (`ragas` or `deepeval`): add the chosen tool to `requirements-dev.txt` (or `requirements-eval.txt`) and create an evaluation script (e.g. `eval/evaluate.py`) that runs the dataset questions through `build_pipeline(load_config())` (collecting retrieved contexts via `pipeline.retriever.retrieve` and generated answers via `pipeline.generator.generate`) and computes core RAG metrics (e.g. faithfulness, answer relevancy, context precision/recall)
 - [ ] 11.4 Run the evaluation script on the ingested sample corpus against a reachable LLM endpoint to assess how well the RAG performs; verify the metric scores are computed and output cleanly (and optionally saved to a report), and review the results for retrieval or generation issues
