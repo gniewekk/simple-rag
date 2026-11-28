@@ -1,0 +1,66 @@
+[
+  {
+    "id": "q1",
+    "question": "When and where was Helios Robotics founded, and who is its CEO?",
+    "reference": "Helios Robotics was founded in 2019 in Gdansk, Poland, and its CEO is Marta Kowalska.",
+    "expected_sources": [
+      "eval/corpus/company_overview.md"
+    ]
+  },
+  {
+    "id": "q2",
+    "question": "What is the maximum payload capacity and battery runtime of the Helios-V4 robot?",
+    "reference": "The Helios-V4 has a maximum payload capacity of 450 kg and a continuous operating runtime of 14 hours per charge.",
+    "expected_sources": [
+      "eval/corpus/helios_v4_specs.txt"
+    ]
+  },
+  {
+    "id": "q3",
+    "question": "How long does it take to fully recharge the Helios-V4, and what sensors does it use for navigation and obstacle detection?",
+    "reference": "A full recharge from 0% to 100% takes 75 minutes. For navigation and obstacle detection, the Helios-V4 uses dual 3D LiDAR scanners for localization and four stereo depth cameras for 360-degree short-range obstacle detection.",
+    "expected_sources": [
+      "eval/corpus/helios_v4_specs.txt"
+    ]
+  },
+  {
+    "id": "q4",
+    "question": "What programming languages are used for FleetCore backend services and on-robot embedded firmware?",
+    "reference": "FleetCore backend services are written in Python 3.12, and on-robot embedded firmware is written in Rust.",
+    "expected_sources": [
+      "eval/corpus/engineering_handbook.md"
+    ]
+  },
+  {
+    "id": "q5",
+    "question": "How many approving reviews are required to merge to main, and what is the response SLA for a Severity P1 incident?",
+    "reference": "At least 2 approving reviews are required to merge to main, and the on-call engineer must acknowledge and begin triage for a Severity P1 incident within 15 minutes.",
+    "expected_sources": [
+      "eval/corpus/engineering_handbook.md"
+    ]
+  },
+  {
+    "id": "q6",
+    "question": "How many days per week can Helios Robotics employees work remotely, and which days are in-office core days?",
+    "reference": "Employees may work remotely up to 3 days per week, with Tuesday and Thursday designated as in-office core days.",
+    "expected_sources": [
+      "eval/corpus/leave_and_benefits.txt"
+    ]
+  },
+  {
+    "id": "q7",
+    "question": "What is the annual learning stipend and how many days of paid annual vacation do employees receive?",
+    "reference": "Each employee receives an annual learning stipend of $2,400 USD and 26 business days of paid annual vacation per calendar year.",
+    "expected_sources": [
+      "eval/corpus/leave_and_benefits.txt"
+    ]
+  },
+  {
+    "id": "q8",
+    "question": "What MFA method is required for production FleetCore access, and how long are security audit logs retained?",
+    "reference": "Hardware FIDO2 security keys are required for production FleetCore access, and security audit logs are retained for 365 days.",
+    "expected_sources": [
+      "eval/corpus/security_policy.md"
+    ]
+  }
+]

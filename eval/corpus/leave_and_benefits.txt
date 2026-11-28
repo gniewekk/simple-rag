@@ -1,0 +1,16 @@
+Helios Robotics — Leave, Remote Work, and Benefits Policy
+
+Annual Paid Vacation
+Full-time employees receive 26 business days of paid annual vacation per calendar year, regardless of prior years of service. Unused vacation days up to 5 days may be carried over into the first quarter of the following year.
+
+Remote and Hybrid Work
+Helios Robotics operates on a hybrid schedule. Employees may work remotely up to 3 days per week. Tuesday and Thursday are designated in-office core days for team collaboration, hardware demos, and cross-functional planning.
+
+Parental Leave
+All full-time employees are eligible for 16 weeks of fully paid parental leave following the birth or adoption of a child, which may be taken continuously or split into two blocks within 12 months.
+
+Learning and Development Stipend
+Each employee receives an annual learning stipend of $2,400 USD to spend on technical books, conferences, workshops, or online courses. Expenses above $500 require prior manager approval.
+
+Equipment Refresh
+Work laptops and primary monitors are refreshed on a 36-month cycle. Engineers working on firmware or simulation workloads may request an additional Linux workstation.
