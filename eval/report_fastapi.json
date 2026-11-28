@@ -1,0 +1,511 @@
+{
+  "num_cases": 16,
+  "summary": {
+    "FaithfulnessMetric": 1.0,
+    "AnswerRelevancyMetric": 0.8281,
+    "ContextualPrecisionMetric": 0.6753,
+    "ContextualRecallMetric": 0.6667
+  },
+  "cases": [
+    {
+      "id": "f1",
+      "question": "What command installs FastAPI with its standard optional dependencies but without fastapi-cloud-cli, and which standard dependency is required by Starlette for form parsing?",
+      "actual_output": "The command is `pip install \"fastapi[standard-no-fastapi-cloud-cli]\"`. I don\u2019t know which standard dependency is required by Starlette for form parsing, as that is not in the context.",
+      "expected_output": "To install FastAPI with standard dependencies excluding fastapi-cloud-cli, run `uv add \"fastapi[standard-no-fastapi-cloud-cli]\"`. The standard dependency required by Starlette for form parsing with `request.form()` is `python-multipart`.",
+      "sources": [
+        "eval/corpus/fastapi-docs/release-notes.md"
+      ],
+      "metrics": {
+        "FaithfulnessMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns faithfully with the retrieval context."
+        },
+        "AnswerRelevancyMetric": {
+          "score": 0.6666666666666666,
+          "passed": true,
+          "reason": "The score is 0.67 because the output includes a vague context statement that does not address either the install command or the Starlette dependency, so it cannot be higher; however, it retains a moderate score because some content is still relevant to the question."
+        },
+        "ContextualPrecisionMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because the first node directly provides the installation command 'fastapi[standard-no-fastapi-cloud-cli]' and is ranked above the later irrelevant nodes, which discuss unrelated release notes, general fastapi[standard] exclusion, and only a Starlette upgrade rather than python-multipart."
+        },
+        "ContextualRecallMetric": {
+          "score": 0.5,
+          "passed": true,
+          "reason": "The score is 0.50 because sentence 1 is supported by node 1 in retrieval context, which mentions installing fastapi[standard-no-fastapi-cloud-cli], but sentence 2 is not supported by any node in retrieval context; node 4 only mentions upgrading Starlette to 0.17.1 and does not mention python-multipart or request.form()."
+        }
+      }
+    },
+    {
+      "id": "f2",
+      "question": "Which FastAPI CLI commands are used for local development versus production, and at which URL paths are Swagger UI and ReDoc served by default?",
+      "actual_output": "I don\u2019t know. The context mentions `fastapi dev` for local development, but it does not state the production CLI command or the default URL paths for Swagger UI and ReDoc.",
+      "expected_output": "Use `fastapi dev` (e.g., `uv run fastapi dev`) for local development with auto-reload enabled, and `fastapi run` for production. By default, Swagger UI is served at `/docs` and ReDoc is served at `/redoc`.",
+      "sources": [
+        "eval/corpus/fastapi-docs/release-notes.md"
+      ],
+      "metrics": {
+        "FaithfulnessMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns faithfully with the retrieval context."
+        },
+        "AnswerRelevancyMetric": {
+          "score": 0.75,
+          "passed": true,
+          "reason": "The score is 0.75 because the response largely addresses the question, but it includes an irrelevant 'I don\u2019t know' statement that does not provide or explain the FastAPI CLI commands or default Swagger UI/ReDoc URL paths, which prevents a higher score."
+        },
+        "ContextualPrecisionMetric": {
+          "score": 0.5833333333333333,
+          "passed": true,
+          "reason": "The score is 0.58 because the first node in the retrieval contexts is irrelevant \u2014 it 'mentions Swagger UI and ReDoc URLs parameterizable' but lacks the default paths and CLI commands \u2014 yet it is ranked above the second and third nodes, which are relevant because they explicitly reference 'Update `/docs` Swagger UI to enable deep linking' and 'local development more convenient with `fastapi dev`'. The fourth node is also irrelevant \u2014 it references 'Configuring Swagger UI' without the default `/docs` and `/redoc` paths or CLI commands \u2014 but it is correctly ranked below the relevant nodes. Since the first irrelevant node should be ranked lower than the relevant nodes, contextual precision is reduced, though it remains at 0.58 because relevant nodes still appear relatively early and the last irrelevant node is below them."
+        },
+        "ContextualRecallMetric": {
+          "score": 0.0,
+          "passed": false,
+          "reason": "The score is 0.00 because sentence 1 is only partially matched by node 3 in retrieval context (`fastapi dev`) with no support for auto-reload or `fastapi run`, and sentence 2 is not fully supported: node 2 covers `/docs` Swagger UI and node 1 mentions Swagger UI/ReDoc URLs, but no node states default ReDoc at `/redoc`."
+        }
+      }
+    },
+    {
+      "id": "f3",
+      "question": "How does `Annotated` work in Python type hints according to the FastAPI documentation, and what type do editors see when it is used?",
+      "actual_output": "According to the context, you can use `Annotated` to add metadata in type hints, importing it from `typing`. Python itself doesn\u2019t do anything with `Annotated`; the first type parameter is the actual type, and the rest is just metadata for other tools. For editors and other tools, the type is still the actual type\u2014in the example given, still `str`.",
+      "expected_output": "`Annotated` is imported from `typing` and lets you attach additional metadata to a type hint. The first type parameter passed to `Annotated` is the actual type, and the remaining parameters are metadata for tools like FastAPI; Python itself does nothing with it, and editors still see the first type parameter (for example, `str`) as the variable's type.",
+      "sources": [
+        "eval/corpus/fastapi-docs/python-types.md",
+        "eval/corpus/fastapi-docs/release-notes.md"
+      ],
+      "metrics": {
+        "FaithfulnessMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns faithfully with the retrieval context."
+        },
+        "AnswerRelevancyMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because the output is fully relevant to the input, addressing both how `Annotated` works according to the FastAPI documentation and what type editors see, with no irrelevant statements; it cannot be higher because the scale tops out at 1.00."
+        },
+        "ContextualPrecisionMetric": {
+          "score": 0.8055555555555555,
+          "passed": true,
+          "reason": "The score is 0.81 because the first node in retrieval contexts is relevant and ranked highest, which supports precision, but the second node is irrelevant: it is a general \"Python Types Intro\" and only says \"By declaring types for your variables, editors and tools can give you better support\" without mentioning Annotated or metadata, so it should be ranked lower than the relevant third and fourth nodes in retrieval contexts. This single misplaced irrelevant node keeps the score from being higher while still allowing a relatively strong 0.81."
+        },
+        "ContextualRecallMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because every sentence in the expected output is fully supported by node 1 in retrieval context, which covers both the import/metadata explanation and the first-parameter/editor behavior."
+        }
+      }
+    },
+    {
+      "id": "f4",
+      "question": "According to the Python types intro, how do you declare type parameters for a `dict` versus a `set`, and what operator is used to declare a union of types?",
+      "actual_output": "A `dict` takes two type parameters separated by a comma: the first for keys, the second for values. A `set` takes its item type as a type parameter in square brackets, meaning each item has that type. A union is declared using the vertical bar (`|`).",
+      "expected_output": "For a `dict`, you pass two comma-separated type parameters in square brackets\u2014the first for the keys and the second for the values (e.g., `dict[str, float]`). For a `set`, you pass a single type parameter in square brackets for its elements (e.g., `set[bytes]`). A union of types is declared using the vertical bar (`|`) operator.",
+      "sources": [
+        "eval/corpus/fastapi-docs/python-types.md",
+        "eval/corpus/fastapi-docs/index.md"
+      ],
+      "metrics": {
+        "FaithfulnessMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because there are no contradictions: the actual output is fully faithful to the retrieval context."
+        },
+        "AnswerRelevancyMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because the response is fully relevant and directly addresses how to declare type parameters for a dict versus a set and the union operator, with no irrelevant statements."
+        },
+        "ContextualPrecisionMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because the first three retrieval-context nodes directly address the query\u2014including 'To define a `dict`, you pass 2 type parameters, separated by commas' and 'you use the vertical bar (`|`) to separate both types'\u2014while the irrelevant fourth node is correctly ranked last."
+        },
+        "ContextualRecallMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because all three sentences in the expected output are well supported by the nodes in retrieval context: sentence 1 by node 1, sentence 2 by node 1, and sentence 3 by node 2. Excellent recall!"
+        }
+      }
+    },
+    {
+      "id": "f5",
+      "question": "Why can't NestJS rely on TypeScript types for validation, serialization, and documentation the way FastAPI uses Python type hints, and what limitation does the documentation mention regarding nested JSON models?",
+      "actual_output": "NestJS can\u2019t rely on TypeScript types for validation, serialization, and documentation because TypeScript data is not preserved after compilation to JavaScript. Therefore, it cannot use the types to define validation, serialization, and documentation at the same time, and instead needs decorators in many places.\n\nThe documentation also says NestJS can\u2019t handle nested models very well: if the JSON body in the request is a JSON object with inner fields that are nested JSON objects, it cannot be properly documented and validated.",
+      "expected_output": "Because TypeScript type information is not preserved after compilation to JavaScript, NestJS cannot rely on those types for validation, serialization, and documentation at runtime and must use many decorators instead. The documentation also notes that NestJS cannot handle nested JSON models well, so JSON bodies containing nested JSON objects cannot be properly documented and validated.",
+      "sources": [
+        "eval/corpus/fastapi-docs/alternatives.md",
+        "eval/corpus/fastapi-docs/python-types.md"
+      ],
+      "metrics": {
+        "FaithfulnessMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because there are no contradictions\u2014the actual output aligns perfectly with the retrieval context. Excellent work!"
+        },
+        "AnswerRelevancyMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because the response is fully relevant, with no irrelevant statements, and directly addresses both why NestJS cannot rely on TypeScript types like FastAPI uses Python hints and the documented limitation regarding nested JSON models\u2014excellent work."
+        },
+        "ContextualPrecisionMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because the first and second nodes in the retrieval contexts directly address both parts of the input, quoting that 'as TypeScript data is not preserved after compilation to JavaScript' NestJS cannot rely on types for validation, serialization, and documentation, and that it 'can't handle nested models very well.' The third and fourth nodes are irrelevant and are correctly ranked lower, so the score is at the maximum."
+        },
+        "ContextualRecallMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because sentence 1 is fully supported by node 1 in retrieval context, and sentence 2 is supported by nodes 1 and 2 in retrieval context\u2014great match!"
+        }
+      }
+    },
+    {
+      "id": "f6",
+      "question": "Who created APIStar, what other three tools mentioned in the FastAPI docs did they create, and why did APIStar stop being an API web framework?",
+      "actual_output": "APIStar was created by **Tom Christie**. The same person created **Django REST Framework**, **Starlette**, and **Uvicorn**.\n\nAPIStar stopped being an API web framework because **the project\u2019s focus shifted**; the creator needed to focus on **Starlette**. It is now a set of tools to validate OpenAPI specifications, not a web framework.",
+      "expected_output": "APIStar was created by Tom Christie, who also created Django REST Framework, Starlette, and Uvicorn. APIStar stopped being an API web framework because its creator shifted focus to Starlette, turning APIStar into a set of tools to validate OpenAPI specifications.",
+      "sources": [
+        "eval/corpus/fastapi-docs/alternatives.md"
+      ],
+      "metrics": {
+        "FaithfulnessMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output is fully faithful to the retrieval context."
+        },
+        "AnswerRelevancyMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because the response is fully relevant and directly addresses all parts of the question with no irrelevant statements, so it earns the maximum possible score."
+        },
+        "ContextualPrecisionMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because the relevant nodes in retrieval contexts are ranked above the irrelevant ones: the first node directly states \"APIStar was created by Tom Christie\" and lists the tools, while the second supports the shift with \"Then APIStar stopped existing as a server and Starlette was created.\" The irrelevant third and fourth nodes are correctly ranked lower and do not displace the useful information."
+        },
+        "ContextualRecallMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because both sentence 1 and sentence 2 in the expected output are fully supported by the node(s) in retrieval context, with node 1 covering the creator details and APIStar's shift toward OpenAPI validation tools."
+        }
+      }
+    },
+    {
+      "id": "f7",
+      "question": "Which two core libraries does FastAPI stand on, why is FastAPI described as 'Starlette on steroids', and what major features does FastAPI add on top of Starlette?",
+      "actual_output": "I don\u2019t know. The provided context does not state which two core libraries FastAPI stands on, does not describe FastAPI as \u201cStarlette on steroids,\u201d and does not list the major features FastAPI adds on top of Starlette.",
+      "expected_output": "FastAPI stands on Starlette (for the web parts) and Pydantic (for the data parts). It is described as 'Starlette on steroids' because the `FastAPI` class inherits directly from `Starlette`, so anything possible in Starlette works directly in FastAPI. On top of Starlette, FastAPI adds automatic data validation, serialization, and documentation (via Pydantic and Python type hints), a dependency injection system, security utilities, and OpenAPI schema generation.",
+      "sources": [
+        "eval/corpus/fastapi-docs/alternatives.md",
+        "eval/corpus/fastapi-docs/release-notes.md"
+      ],
+      "metrics": {
+        "FaithfulnessMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because there are no contradictions, indicating the actual output is fully faithful to the retrieval context."
+        },
+        "AnswerRelevancyMetric": {
+          "score": 0.75,
+          "passed": true,
+          "reason": "The score is 0.75 because the output is a generic refusal that does not mention FastAPI, Starlette, the two core libraries, or the requested features, making it largely irrelevant to the specific question. It cannot be higher because it fails to provide any of the requested details, but it is not lower because it is still a direct response rather than unrelated elaboration."
+        },
+        "ContextualPrecisionMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because the first node in the retrieval contexts is relevant and is ranked above all irrelevant nodes; the second node only mentions 'Benchmarks and speed', the third node contains release-note details like 'Upgrade Starlette to 0.17.1', and the fourth node lists unrelated release notes such as 'Add `app.frontend(check_dir=\"auto\")`', so they are correctly ranked lower. Great ranking!"
+        },
+        "ContextualRecallMetric": {
+          "score": 0.6666666666666666,
+          "passed": true,
+          "reason": "The score is 0.67 because node 1 in retrieval context supports sentence 1\u2019s Starlette/Pydantic foundation and part of sentence 3\u2019s data validation/serialization/documentation, but it does not support sentence 2\u2019s \u201cStarlette on steroids\u201d phrasing or direct inheritance claim, and it lacks the dependency injection, security, and OpenAPI details in sentence 3."
+        }
+      }
+    },
+    {
+      "id": "f8",
+      "question": "Before creating FastAPI, what Flask-based stack was the author's favorite, and what specific problem did Flask-apispec solve compared to using APISpec alone?",
+      "actual_output": "The author\u2019s favorite backend stack before building FastAPI was **Flask with Flask-apispec, Marshmallow, and Webargs**.\n\nFlask-apispec solved **having to write YAML inside Python docstrings** by using information from Webargs and Marshmallow to automatically generate OpenAPI schemas with APISpec.",
+      "expected_output": "The author's favorite backend stack before building FastAPI was Flask combined with Flask-apispec, Marshmallow, and Webargs. Compared to using APISpec alone\u2014which required writing YAML schemas inside Python function docstrings where editors could not help and schemas could become obsolete\u2014Flask-apispec automatically generated OpenAPI schemas directly from Webargs and Marshmallow definitions.",
+      "sources": [
+        "eval/corpus/fastapi-docs/alternatives.md"
+      ],
+      "metrics": {
+        "FaithfulnessMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output is fully faithful to the retrieval context."
+        },
+        "AnswerRelevancyMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because the output is fully relevant, directly and clearly addressing both the author's favorite Flask-based stack and the specific problem Flask-apispec solved compared to APISpec alone."
+        },
+        "ContextualPrecisionMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because the relevant nodes in the retrieval contexts are ranked above the irrelevant nodes, and the top nodes directly address the author\u2019s favorite Flask-based stack and how Flask-apispec solved the OpenAPI schema problem\u2014great retrieval ordering!"
+        },
+        "ContextualRecallMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1 because sentence 1 is directly supported by node 1 in retrieval context, which names Flask, Flask-apispec, Marshmallow, and Webargs as the favorite backend stack, and sentence 2 is also supported by node 1 in retrieval context, which explains that Flask-apispec automatically generates OpenAPI schemas from Webargs and Marshmallow while avoiding YAML in Python docstrings."
+        }
+      }
+    },
+    {
+      "id": "f9",
+      "question": "In which exact FastAPI version and on what date was support for Python 3.9 dropped?",
+      "actual_output": "I don\u2019t know. The context mentions dropping support for Python 3.8 in FastAPI 0.125.0 (2025-12-17), but it does not state when support for Python 3.9 was dropped.",
+      "expected_output": "Support for Python 3.9 was dropped in FastAPI version 0.129.0 on 2026-02-12 (PR #14897).",
+      "sources": [
+        "eval/corpus/fastapi-docs/release-notes.md"
+      ],
+      "metrics": {
+        "FaithfulnessMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because there are no contradictions\u2014the actual output is fully faithful to the retrieval context. Great job!"
+        },
+        "AnswerRelevancyMetric": {
+          "score": 0.6666666666666666,
+          "passed": true,
+          "reason": "The score is 0.67 because the output discusses dropping support for Python 3.8 rather than the requested Python 3.9, so it misses the exact version and date asked for; however, it still stays broadly on the topic of FastAPI and Python version support, which keeps it partially relevant."
+        },
+        "ContextualPrecisionMetric": {
+          "score": 0.3333333333333333,
+          "passed": false,
+          "reason": "The score is 0.33 because the third node in retrieval contexts is the only relevant one, containing 'Update source examples and docs from Python 3.9 to 3.10' and '## 0.128.8 (2026-02-11)', but it is ranked below the first two irrelevant nodes, which discuss 'dropping support for Python 3.8' and 'Python 3.9 and 3.10 documentation examples' without answering the question. The score is not higher because those irrelevant nodes should be ranked lower than the relevant third node; it is still above the minimum because the fourth node is also irrelevant, as it concerns 'FastAPI 0.115.4, python-multipart, and documentation updates' and is ranked after the relevant node."
+        },
+        "ContextualRecallMetric": {
+          "score": 0.0,
+          "passed": false,
+          "reason": "The score is 0 because sentence 1 cannot be attributed to the retrieval context: node 1 in retrieval context mentions dropping Python 3.8 in FastAPI 0.125.0 via PR #14563, not Python 3.9 in 0.129.0 on 2026-02-12 via PR #14897."
+        }
+      }
+    },
+    {
+      "id": "f10",
+      "question": "Which FastAPI version introduced dependency concurrency limits, and what parameter syntax is used to configure them?",
+      "actual_output": "FastAPI **0.163.0** introduced dependency concurrency limits, configured with `Depends(max_concurrency=...)`.",
+      "expected_output": "Dependency concurrency limits were introduced in FastAPI 0.163.0 (2026-11-14) using `Depends(max_concurrency=...)`.",
+      "sources": [
+        "eval/corpus/fastapi-docs/release-notes.md"
+      ],
+      "metrics": {
+        "FaithfulnessMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because there are no contradictions between the actual output and the retrieval context."
+        },
+        "AnswerRelevancyMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because the output is fully relevant to the input and contains no irrelevant statements; it directly addresses the FastAPI version and parameter syntax question, so it cannot be improved further."
+        },
+        "ContextualPrecisionMetric": {
+          "score": 0.25,
+          "passed": false,
+          "reason": "The score is 0.25 because the only relevant node is ranked fourth, while the first three retrieval-context nodes are irrelevant and ranked higher: the first node discusses FastAPI 0.121.1 and `Depends(func, scope='function')` but not concurrency limits; the second node covers versions 0.140.4\u20130.140.7 and `Depends(max_concurrency=...)` is never mentioned; and the third node discusses version 0.42.0 and dependencies with `yield`, not dependency concurrency limits. These irrelevant nodes should be ranked lower than the fourth node, which directly states `## 0.163.0 (2026-11-14)` and `\u2728 Add dependency concurrency limits with Depends(max_concurrency=...)`, giving both the version and parameter syntax."
+        },
+        "ContextualRecallMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1 because sentence 1 is fully supported by node 4 in retrieval context, which explicitly states the FastAPI 0.163.0 dependency concurrency limit release details."
+        }
+      }
+    },
+    {
+      "id": "f11",
+      "question": "In FastAPI 0.155.0, what deprecated keyword arguments were removed from request parameters like Query and Path, what exception do unknown keyword arguments now raise, and how should extra JSON Schema properties be passed instead?",
+      "actual_output": "In FastAPI 0.155.0, the deprecated `**extra` keyword arguments were removed from `Path`, `Query`, `Header`, `Cookie`, `Body`, `Form`, and `File`. Unknown keyword arguments now raise `TypeError`. For additional JSON Schema properties, pass them using `json_schema_extra`, for example: `Query(json_schema_extra={\"custom\": \"value\"})` instead of `Query(custom=\"value\")`.",
+      "expected_output": "FastAPI 0.155.0 removed the deprecated `**extra` keyword arguments from `Path`, `Query`, `Header`, `Cookie`, `Body`, `Form`, and `File`. Unknown keyword arguments now raise `TypeError`, and additional JSON Schema properties should be passed via `json_schema_extra` (for example, `Query(json_schema_extra={\"custom\": \"value\"})`).",
+      "sources": [
+        "eval/corpus/fastapi-docs/release-notes.md"
+      ],
+      "metrics": {
+        "FaithfulnessMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns perfectly with the retrieval context."
+        },
+        "AnswerRelevancyMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because the output is fully relevant, with no irrelevant statements, so it cannot be improved on relevancy."
+        },
+        "ContextualPrecisionMetric": {
+          "score": 0.75,
+          "passed": true,
+          "reason": "The score is 0.75 because the first node in retrieval contexts is relevant and well-ranked, directly stating the 0.155.0 change that \"The deprecated `**extra` keyword arguments have been removed\" and that \"Unknown keyword arguments now raise `TypeError`.\" However, nodes 2 and 3 in retrieval contexts are irrelevant and are ranked above the relevant fourth node: node 2 covers unrelated releases such as \"0.117.0,\" and node 3 discusses unrelated fixes in \"0.123.2.\" The fourth node is relevant because it mentions \"`schema_extra` for the internal class `Config` has been replaced by the key `json_schema_extra`,\" but it appears after two irrelevant nodes, which prevents a higher score."
+        },
+        "ContextualRecallMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because both sentences in the expected output are fully supported by node 1 in retrieval context: sentence 1 matches the removal of the deprecated `**extra` keyword arguments, and sentence 2 matches the `TypeError` behavior and `json_schema_extra` guidance."
+        }
+      }
+    },
+    {
+      "id": "f12",
+      "question": "In FastAPI 0.162.0, how did the behavior for omitted `bool` and `bool | None` form fields change, and how should HTML checkboxes be declared?",
+      "actual_output": "In FastAPI 0.162.0, omitted `bool` and `bool | None` form fields now use their declared defaults or produce missing-field errors, consistent with other fields and Pydantic behavior; FastAPI no longer infers `False` for omitted booleans. For HTML checkboxes, declare a boolean with a default of `False`.",
+      "expected_output": "In FastAPI 0.162.0 (2026-10-23), FastAPI stopped inferring `False` for omitted `bool` and `bool | None` form fields; instead, they now use their declared defaults or produce missing-field errors, consistent with other fields and Pydantic behavior. For HTML checkboxes, you should declare a boolean with an explicit default of `False`.",
+      "sources": [
+        "eval/corpus/fastapi-docs/release-notes.md"
+      ],
+      "metrics": {
+        "FaithfulnessMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because there are no contradictions, meaning the actual output is fully faithful to the retrieval context. Excellent work!"
+        },
+        "AnswerRelevancyMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because the output is fully relevant and contains no irrelevant statements, directly addressing both the FastAPI form-field behavior change and how HTML checkboxes should be declared."
+        },
+        "ContextualPrecisionMetric": {
+          "score": 0.75,
+          "passed": true,
+          "reason": "The score is 0.75 because the first node is relevant and correctly ranked first, directly stating the 0.162.0 change and checkbox guidance. However, the second and third nodes are irrelevant and are ranked above the fourth relevant node: the second node describes older 0.147.0 behavior with 'Omitted `bool` and `bool | None` form fields are now interpreted as `False`', and the third node says 'Omitted boolean form fields still become `False`', both conflicting with the 0.162.0 change. These irrelevant nodes should be ranked lower than the fourth node, which is relevant because it mentions 'Restore default handling for omitted boolean form fields' and 'Boolean Form Fields'. So the ranking is partially precise but not fully ordered."
+        },
+        "ContextualRecallMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because every part of the expected output is directly supported by node 1 in retrieval context, which accurately covers the FastAPI 0.162.0 behavior change and the HTML checkbox guidance."
+        }
+      }
+    },
+    {
+      "id": "f13",
+      "question": "In FastAPI 0.160.0, how does a parameter model's `extra` setting (`forbid`, `allow`, `ignore`) affect sibling fields declared in other models or individual parameters?",
+      "actual_output": "With `extra=\"forbid\"`, fields outside the model are rejected even if another parameter declares them. With `extra=\"allow\"`, those fields are included as model extras. With the default `extra=\"ignore\"`, they are ignored. This includes fields declared in other models, individual parameters, or dependencies.",
+      "expected_output": "In FastAPI 0.160.0, query, header, cookie, and form parameter models apply their `extra` configuration to all submitted fields in the same parameter location, including fields declared in other models, individual parameters, or dependencies. With `extra=\"forbid\"`, fields outside the model are rejected even if another parameter declares them; with `extra=\"allow\"`, they are included as model extras; and with the default `extra=\"ignore\"`, they are ignored.",
+      "sources": [
+        "eval/corpus/fastapi-docs/release-notes.md"
+      ],
+      "metrics": {
+        "FaithfulnessMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output aligns faithfully with the retrieval context."
+        },
+        "AnswerRelevancyMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because the response is fully relevant to the input, with no irrelevant statements, so it cannot be higher than the maximum score."
+        },
+        "ContextualPrecisionMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because the first node in the retrieval contexts is relevant and directly states that the parameter model configuration 'includes fields declared in other models, individual parameters, or dependencies,' while the remaining irrelevant nodes are ranked lower. The relevant context is placed first, so the ordering is ideal."
+        },
+        "ContextualRecallMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because the expected output is fully supported by node(s) in retrieval context: node 1 explains the parameter-location behavior and `extra` handling, and node 3 confirms the Query/Header/Cookie/Form parameter types, matching every sentence."
+        }
+      }
+    },
+    {
+      "id": "f14",
+      "question": "Which FastAPI version introduced support for Pydantic v2, what programming language was Pydantic v2's core rewritten in, and what performance improvement is cited for pure data validation?",
+      "actual_output": "I don\u2019t know. The context cites a \u201c20x or more\u201d performance improvement for pure data validation, but it does not state which FastAPI version introduced Pydantic v2 support or what language Pydantic v2\u2019s core was rewritten in.",
+      "expected_output": "Support for Pydantic v2 was introduced in FastAPI 0.100.0 (2023-07-07). Pydantic v2's core was rewritten in Rust, offering performance improvements of 20x (2,000%) or more in some cases for pure data validation and processing.",
+      "sources": [
+        "eval/corpus/fastapi-docs/release-notes.md"
+      ],
+      "metrics": {
+        "FaithfulnessMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output is fully faithful to the retrieval context."
+        },
+        "AnswerRelevancyMetric": {
+          "score": 0.75,
+          "passed": true,
+          "reason": "The score is 0.75 because the output is broadly related to the topic, but it does not provide or address the requested facts about which FastAPI version introduced Pydantic v2 support, the language Pydantic v2's core was rewritten in, or the cited performance improvement for pure data validation; this keeps it from scoring higher."
+        },
+        "ContextualPrecisionMetric": {
+          "score": 0.3333333333333333,
+          "passed": false,
+          "reason": "The score is 0.33 because the first and second nodes in the retrieval contexts are irrelevant and ranked above the relevant third node: the first says it 'does not state that support was introduced in FastAPI 0.100.0, nor mention Rust or the 20x pure data validation improvement,' and the second says it 'does not provide the FastAPI 0.100.0 introduction, Rust rewrite, or 20x performance figure.' The third node is relevant because it directly supports the performance claim with '20x or more,' but the fourth irrelevant node only cites '2x - 3x' and does not provide the version or Rust answer. So the score is at 0.33 because the relevant node appears at rank 3 while irrelevant nodes are ranked higher, preventing a higher contextual precision score."
+        },
+        "ContextualRecallMetric": {
+          "score": 0.5,
+          "passed": true,
+          "reason": "The score is 0.50 because sentence 1's FastAPI 0.100.0/2023-07-07 claim is unsupported by any node(s) in retrieval context (node 1 only lists later versions), and sentence 2 is only partially supported: node 3 in retrieval context supports the 20x/2,000% performance clause but not the Rust rewrite."
+        }
+      }
+    },
+    {
+      "id": "f15",
+      "question": "What is the default connection pool size in FastAPI's built-in PostgreSQL ORM?",
+      "actual_output": "I don't know.",
+      "expected_output": "I don't know. The provided documents do not mention a built-in PostgreSQL ORM in FastAPI or any default connection pool size.",
+      "sources": [
+        "eval/corpus/fastapi-docs/release-notes.md"
+      ],
+      "metrics": {
+        "FaithfulnessMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output fully aligns with the retrieval context."
+        },
+        "AnswerRelevancyMetric": {
+          "score": 0.0,
+          "passed": false,
+          "reason": "The score is 0.00 because the output only states a lack of knowledge and provides no information about FastAPI, PostgreSQL ORMs, or the default connection pool size, so it does not address the input at all."
+        },
+        "ContextualPrecisionMetric": {
+          "score": 0.0,
+          "passed": false,
+          "reason": "The score is 0.00 because all nodes in the retrieval contexts are irrelevant: the first node discusses \"Pydantic settings, `schema_extra`, and `fastapi[all]` packages\" rather than a built-in PostgreSQL ORM or default pool size; the second node mentions \"SQL databases tutorial updates and unrelated FastAPI changelog items\"; the third node notes \"closing DB connections and dependency cleanup\" without PostgreSQL ORM defaults or pool sizing; and the fourth node refers to `yield` dependencies \"to close database connections\" but not the ORM default pool size. Since there are no relevant nodes, no relevant node can be ranked higher than irrelevant nodes, so contextual precision is at 0.00."
+        },
+        "ContextualRecallMetric": {
+          "score": 0.0,
+          "passed": false,
+          "reason": "The score is 0.00 because sentence 1 ('I don't know') is not attributable to any node in retrieval context, and sentence 2 is also unsupported since nodes 1\u20135 only contain FastAPI/Pydantic documentation and changelog excerpts, without stating that a PostgreSQL ORM or default connection pool size is unmentioned."
+        }
+      }
+    },
+    {
+      "id": "f16",
+      "question": "How do you configure per-IP rate limiting using FastAPI's built-in `RateLimiter` middleware?",
+      "actual_output": "I don't know. The context does not mention a built-in `RateLimiter` middleware or how to configure per-IP rate limiting in FastAPI.",
+      "expected_output": "I don't know. The provided documents do not contain any information about a built-in `RateLimiter` middleware or configuring per-IP rate limiting in FastAPI.",
+      "sources": [
+        "eval/corpus/fastapi-docs/release-notes.md"
+      ],
+      "metrics": {
+        "FaithfulnessMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output is fully faithful to the retrieval context."
+        },
+        "AnswerRelevancyMetric": {
+          "score": 0.6666666666666666,
+          "passed": true,
+          "reason": "The score is 0.67 because the output only states that the AI does not know and gives no information about configuring per-IP rate limiting, so it does not address the request. It is not lower because it at least acknowledges the question rather than providing entirely unrelated content."
+        },
+        "ContextualPrecisionMetric": {
+          "score": 0.0,
+          "passed": false,
+          "reason": "The score is 0.00 because all retrieved nodes are irrelevant to the input. The first node discusses 'internal build changes, router inclusion errors, and documentation tweaks'; the second covers 'path parameters, default_response_class, type annotations, and Request class imports'; the third focuses on 'typo fixes, external articles about SMS spam classification, and documentation corrections'; and the fourth only lists 'Middleware per router' as a planned feature without providing 'a built-in RateLimiter middleware or per-IP rate limiting configuration.' Since no node addresses the input, there are no relevant nodes to rank above irrelevant nodes, so the score cannot be higher."
+        },
+        "ContextualRecallMetric": {
+          "score": 0.0,
+          "passed": false,
+          "reason": "The score is 0.00 because sentence 1 ('I don't know') is a meta response not attributable to any node(s) in retrieval context, and sentence 2's claim that the documents lack information about `RateLimiter` or per-IP rate limiting is not supported by any node(s) in retrieval context; node 3 only mentions 'Middleware per router' and release notes."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+[
+  {
+    "id": "f1",
+    "category": "single_doc_detail",
+    "question": "What command installs FastAPI with its standard optional dependencies but without fastapi-cloud-cli, and which standard dependency is required by Starlette for form parsing?",
+    "reference": "To install FastAPI with standard dependencies excluding fastapi-cloud-cli, run `uv add \"fastapi[standard-no-fastapi-cloud-cli]\"`. The standard dependency required by Starlette for form parsing with `request.form()` is `python-multipart`.",
+    "expected_sources": [
+      "eval/corpus/fastapi-docs/index.md"
+    ]
+  },
+  {
+    "id": "f2",
+    "category": "single_doc_detail",
+    "question": "Which FastAPI CLI commands are used for local development versus production, and at which URL paths are Swagger UI and ReDoc served by default?",
+    "reference": "Use `fastapi dev` (e.g., `uv run fastapi dev`) for local development with auto-reload enabled, and `fastapi run` for production. By default, Swagger UI is served at `/docs` and ReDoc is served at `/redoc`.",
+    "expected_sources": [
+      "eval/corpus/fastapi-docs/index.md"
+    ]
+  },
+  {
+    "id": "f3",
+    "category": "single_doc_detail",
+    "question": "How does `Annotated` work in Python type hints according to the FastAPI documentation, and what type do editors see when it is used?",
+    "reference": "`Annotated` is imported from `typing` and lets you attach additional metadata to a type hint. The first type parameter passed to `Annotated` is the actual type, and the remaining parameters are metadata for tools like FastAPI; Python itself does nothing with it, and editors still see the first type parameter (for example, `str`) as the variable's type.",
+    "expected_sources": [
+      "eval/corpus/fastapi-docs/python-types.md"
+    ]
+  },
+  {
+    "id": "f4",
+    "category": "single_doc_detail",
+    "question": "According to the Python types intro, how do you declare type parameters for a `dict` versus a `set`, and what operator is used to declare a union of types?",
+    "reference": "For a `dict`, you pass two comma-separated type parameters in square brackets—the first for the keys and the second for the values (e.g., `dict[str, float]`). For a `set`, you pass a single type parameter in square brackets for its elements (e.g., `set[bytes]`). A union of types is declared using the vertical bar (`|`) operator.",
+    "expected_sources": [
+      "eval/corpus/fastapi-docs/python-types.md"
+    ]
+  },
+  {
+    "id": "f5",
+    "category": "single_doc_detail",
+    "question": "Why can't NestJS rely on TypeScript types for validation, serialization, and documentation the way FastAPI uses Python type hints, and what limitation does the documentation mention regarding nested JSON models?",
+    "reference": "Because TypeScript type information is not preserved after compilation to JavaScript, NestJS cannot rely on those types for validation, serialization, and documentation at runtime and must use many decorators instead. The documentation also notes that NestJS cannot handle nested JSON models well, so JSON bodies containing nested JSON objects cannot be properly documented and validated.",
+    "expected_sources": [
+      "eval/corpus/fastapi-docs/alternatives.md"
+    ]
+  },
+  {
+    "id": "f6",
+    "category": "multi_section",
+    "question": "Who created APIStar, what other three tools mentioned in the FastAPI docs did they create, and why did APIStar stop being an API web framework?",
+    "reference": "APIStar was created by Tom Christie, who also created Django REST Framework, Starlette, and Uvicorn. APIStar stopped being an API web framework because its creator shifted focus to Starlette, turning APIStar into a set of tools to validate OpenAPI specifications.",
+    "expected_sources": [
+      "eval/corpus/fastapi-docs/alternatives.md"
+    ]
+  },
+  {
+    "id": "f7",
+    "category": "multi_doc",
+    "question": "Which two core libraries does FastAPI stand on, why is FastAPI described as 'Starlette on steroids', and what major features does FastAPI add on top of Starlette?",
+    "reference": "FastAPI stands on Starlette (for the web parts) and Pydantic (for the data parts). It is described as 'Starlette on steroids' because the `FastAPI` class inherits directly from `Starlette`, so anything possible in Starlette works directly in FastAPI. On top of Starlette, FastAPI adds automatic data validation, serialization, and documentation (via Pydantic and Python type hints), a dependency injection system, security utilities, and OpenAPI schema generation.",
+    "expected_sources": [
+      "eval/corpus/fastapi-docs/index.md",
+      "eval/corpus/fastapi-docs/alternatives.md"
+    ]
+  },
+  {
+    "id": "f8",
+    "category": "multi_section",
+    "question": "Before creating FastAPI, what Flask-based stack was the author's favorite, and what specific problem did Flask-apispec solve compared to using APISpec alone?",
+    "reference": "The author's favorite backend stack before building FastAPI was Flask combined with Flask-apispec, Marshmallow, and Webargs. Compared to using APISpec alone—which required writing YAML schemas inside Python function docstrings where editors could not help and schemas could become obsolete—Flask-apispec automatically generated OpenAPI schemas directly from Webargs and Marshmallow definitions.",
+    "expected_sources": [
+      "eval/corpus/fastapi-docs/alternatives.md"
+    ]
+  },
+  {
+    "id": "f9",
+    "category": "needle_distractor",
+    "question": "In which exact FastAPI version and on what date was support for Python 3.9 dropped?",
+    "reference": "Support for Python 3.9 was dropped in FastAPI version 0.129.0 on 2026-02-12 (PR #14897).",
+    "expected_sources": [
+      "eval/corpus/fastapi-docs/release-notes.md"
+    ]
+  },
+  {
+    "id": "f10",
+    "category": "needle_exact",
+    "question": "Which FastAPI version introduced dependency concurrency limits, and what parameter syntax is used to configure them?",
+    "reference": "Dependency concurrency limits were introduced in FastAPI 0.163.0 (2026-11-14) using `Depends(max_concurrency=...)`.",
+    "expected_sources": [
+      "eval/corpus/fastapi-docs/release-notes.md"
+    ]
+  },
+  {
+    "id": "f11",
+    "category": "needle_exact",
+    "question": "In FastAPI 0.155.0, what deprecated keyword arguments were removed from request parameters like Query and Path, what exception do unknown keyword arguments now raise, and how should extra JSON Schema properties be passed instead?",
+    "reference": "FastAPI 0.155.0 removed the deprecated `**extra` keyword arguments from `Path`, `Query`, `Header`, `Cookie`, `Body`, `Form`, and `File`. Unknown keyword arguments now raise `TypeError`, and additional JSON Schema properties should be passed via `json_schema_extra` (for example, `Query(json_schema_extra={\"custom\": \"value\"})`).",
+    "expected_sources": [
+      "eval/corpus/fastapi-docs/release-notes.md"
+    ]
+  },
+  {
+    "id": "f12",
+    "category": "needle_temporal_distractor",
+    "question": "In FastAPI 0.162.0, how did the behavior for omitted `bool` and `bool | None` form fields change, and how should HTML checkboxes be declared?",
+    "reference": "In FastAPI 0.162.0 (2026-10-23), FastAPI stopped inferring `False` for omitted `bool` and `bool | None` form fields; instead, they now use their declared defaults or produce missing-field errors, consistent with other fields and Pydantic behavior. For HTML checkboxes, you should declare a boolean with an explicit default of `False`.",
+    "expected_sources": [
+      "eval/corpus/fastapi-docs/release-notes.md"
+    ]
+  },
+  {
+    "id": "f13",
+    "category": "needle_exact",
+    "question": "In FastAPI 0.160.0, how does a parameter model's `extra` setting (`forbid`, `allow`, `ignore`) affect sibling fields declared in other models or individual parameters?",
+    "reference": "In FastAPI 0.160.0, query, header, cookie, and form parameter models apply their `extra` configuration to all submitted fields in the same parameter location, including fields declared in other models, individual parameters, or dependencies. With `extra=\"forbid\"`, fields outside the model are rejected even if another parameter declares them; with `extra=\"allow\"`, they are included as model extras; and with the default `extra=\"ignore\"`, they are ignored.",
+    "expected_sources": [
+      "eval/corpus/fastapi-docs/release-notes.md"
+    ]
+  },
+  {
+    "id": "f14",
+    "category": "needle_deep",
+    "question": "Which FastAPI version introduced support for Pydantic v2, what programming language was Pydantic v2's core rewritten in, and what performance improvement is cited for pure data validation?",
+    "reference": "Support for Pydantic v2 was introduced in FastAPI 0.100.0 (2023-07-07). Pydantic v2's core was rewritten in Rust, offering performance improvements of 20x (2,000%) or more in some cases for pure data validation and processing.",
+    "expected_sources": [
+      "eval/corpus/fastapi-docs/release-notes.md"
+    ]
+  },
+  {
+    "id": "f15",
+    "category": "unanswerable",
+    "question": "What is the default connection pool size in FastAPI's built-in PostgreSQL ORM?",
+    "reference": "I don't know. The provided documents do not mention a built-in PostgreSQL ORM in FastAPI or any default connection pool size.",
+    "expected_sources": []
+  },
+  {
+    "id": "f16",
+    "category": "unanswerable",
+    "question": "How do you configure per-IP rate limiting using FastAPI's built-in `RateLimiter` middleware?",
+    "reference": "I don't know. The provided documents do not contain any information about a built-in `RateLimiter` middleware or configuring per-IP rate limiting in FastAPI.",
+    "expected_sources": []
+  }
+]
