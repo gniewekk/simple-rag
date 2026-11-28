@@ -14,6 +14,7 @@ rules:
   tasks:
     - Break work down into very small, atomic steps (maximum 1-2 files edited per task).
     - Every implementation task must include writing a basic unit test.
+    - Whenever a change adds or modifies user-facing features, CLI commands, configuration, sample data, or workflows, include a task to update `README.md`.
   spec:
     - Define interfaces and data structures between RAG modules before writing the actual logic.
 
@@ -21,9 +22,11 @@ operations:
   apply:
     guidance:
       - Before finishing the implementation, ensure all new dependencies are added to the requirements.txt file.
+      - Update `README.md` whenever user-facing behavior, CLI commands, configuration, sample data, or project workflows are added or changed.
       - Run tests after every code change.
   archive:
     guidance:
+      - Verify `README.md` accurately reflects all implemented user-facing features, commands, configuration, and datasets before archiving.
       - In the summary, briefly describe which RAG component (e.g., chunking, retriever) was completed and how it fits into the overall system.
 
 # Project context (optional)
