@@ -71,6 +71,43 @@ Notes:
 - Re-ingesting the same unchanged directory is idempotent.
 - If you change `EMBEDDING_MODEL` or want a clean re-index after editing files, remove `./.chroma` (or point `CHROMA_DIR` to a fresh directory) and run `ingest` again.
 
+## Sample Corpus & RAG Evaluation
+
+The repository includes a sample corpus, reference Q&A dataset, and a DeepEval evaluation script under `eval/` for end-to-end smoke checks and RAG quality measurement:
+
+- `eval/corpus/` — 5 sample `.txt` and `.md` documents about a fictional company (Helios Robotics) containing distinct, verifiable facts.
+- `eval/dataset.json` — 8 evaluation questions with expected reference answers and `expected_sources` paths.
+- `eval/evaluate.py` — runs the dataset through the configured `RagPipeline` and computes `Faithfulness`, `AnswerRelevancy`, `ContextualPrecision`, and `ContextualRecall` via `deepeval` using your configured OpenAI-compatible LLM endpoint (`LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY`) as the judge model.
+
+To try the pipeline on the included sample corpus:
+
+```bash
+python -m simple_rag ingest ./eval/corpus
+python -m simple_rag ask "When and where was Helios Robotics founded, and who is its CEO?"
+```
+
+### Running RAG Evaluation
+
+Install the evaluation dependencies:
+
+```bash
+pip install -r requirements-eval.txt
+```
+
+Ingest the sample corpus (if not already ingested) and run the evaluation script against your configured LLM endpoint (e.g., OpenAI, DeepSeek, or Ollama):
+
+```bash
+python -m simple_rag ingest ./eval/corpus
+python eval/evaluate.py
+```
+
+Optional flags:
+
+- `--dataset <path>` — path to a JSON dataset (default: `eval/dataset.json`)
+- `--threshold <float>` — pass/fail score threshold (default: `0.5`)
+- `--limit <int>` — evaluate only the first `N` questions
+- `--output <path>` — save the full per-question and summary JSON report (e.g. `python eval/evaluate.py --output eval/report.json`)
+
 ## Development
 
 Run the fast offline test suite and linter:
