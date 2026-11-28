@@ -1,0 +1,274 @@
+{
+  "num_cases": 8,
+  "summary": {
+    "FaithfulnessMetric": 0.9583,
+    "AnswerRelevancyMetric": 1.0,
+    "ContextualPrecisionMetric": 1.0,
+    "ContextualRecallMetric": 1.0
+  },
+  "cases": [
+    {
+      "id": "q1",
+      "question": "When and where was Helios Robotics founded, and who is its CEO?",
+      "actual_output": "Helios Robotics was founded in 2019 in Gdansk, Poland. Its CEO is Marta Kowalska.",
+      "expected_output": "Helios Robotics was founded in 2019 in Gdansk, Poland, and its CEO is Marta Kowalska.",
+      "sources": [
+        "eval/corpus/company_overview.md",
+        "eval/corpus/leave_and_benefits.txt",
+        "eval/corpus/helios_v4_specs.txt"
+      ],
+      "metrics": {
+        "FaithfulnessMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because there are no contradictions, meaning the actual output aligns perfectly with the retrieval context. Excellent work!"
+        },
+        "AnswerRelevancyMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because the output directly and fully addresses all parts of the input with no irrelevant statements."
+        },
+        "ContextualPrecisionMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because the first retrieval context directly answers the founding date, location, and CEO, while the irrelevant nodes are all ranked lower\u2014great retrieval ordering!"
+        },
+        "ContextualRecallMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because the single sentence in the expected output is fully supported by node 1 in retrieval context, which explicitly states Helios Robotics was founded in 2019 in Gdansk, Poland, and led by CEO Marta Kowalska. Excellent match!"
+        }
+      }
+    },
+    {
+      "id": "q2",
+      "question": "What is the maximum payload capacity and battery runtime of the Helios-V4 robot?",
+      "actual_output": "The Helios-V4 has a maximum payload capacity of **450 kg** and a continuous operating runtime per charge of **14 hours under standard warehouse load**.",
+      "expected_output": "The Helios-V4 has a maximum payload capacity of 450 kg and a continuous operating runtime of 14 hours per charge.",
+      "sources": [
+        "eval/corpus/helios_v4_specs.txt",
+        "eval/corpus/company_overview.md",
+        "eval/corpus/leave_and_benefits.txt"
+      ],
+      "metrics": {
+        "FaithfulnessMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because there are no contradictions, meaning the actual output is fully faithful to the retrieval context. Great job!"
+        },
+        "AnswerRelevancyMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because the output has no irrelevant statements and directly addresses both the maximum payload capacity and battery runtime of the Helios-V4 robot\u2014great job!"
+        },
+        "ContextualPrecisionMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because the first node in the retrieval contexts directly provides the maximum payload capacity and battery runtime, while the remaining nodes are irrelevant and ranked below it. Perfect ranking!"
+        },
+        "ContextualRecallMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1 because the expected output sentence is fully supported by node 1 in retrieval context, which explicitly confirms the 450 kg payload capacity and 14-hour runtime."
+        }
+      }
+    },
+    {
+      "id": "q3",
+      "question": "How long does it take to fully recharge the Helios-V4, and what sensors does it use for navigation and obstacle detection?",
+      "actual_output": "It takes **75 minutes** to fully recharge the Helios-V4 (0% to 100%) using the Dock-Fast 48V inductive charger.\n\nFor navigation and obstacle detection, it uses:\n- **Primary localization:** Dual 3D LiDAR scanners (front-left and rear-right corners)\n- **Obstacle detection:** Four stereo depth cameras providing 360-degree short-range coverage",
+      "expected_output": "A full recharge from 0% to 100% takes 75 minutes. For navigation and obstacle detection, the Helios-V4 uses dual 3D LiDAR scanners for localization and four stereo depth cameras for 360-degree short-range obstacle detection.",
+      "sources": [
+        "eval/corpus/helios_v4_specs.txt",
+        "eval/corpus/company_overview.md",
+        "eval/corpus/leave_and_benefits.txt"
+      ],
+      "metrics": {
+        "FaithfulnessMetric": {
+          "score": 0.6666666666666666,
+          "passed": true,
+          "reason": "The score is 0.67 because the actual output contradicts the retrieval context by attributing obstacle detection to Helios-V4's dual 3D LiDAR scanners, whereas the context specifies that obstacle detection uses four stereo depth cameras, not the LiDAR scanners."
+        },
+        "AnswerRelevancyMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because the output is fully relevant to the input, addressing both the Helios-V4 recharge time and its navigation/obstacle-detection sensors with no irrelevant statements; it cannot be higher than a perfect score."
+        },
+        "ContextualPrecisionMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because the first node in the retrieval contexts directly provides the recharge time and sensor details, and all irrelevant nodes are ranked below it. Great retrieval ordering!"
+        },
+        "ContextualRecallMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because sentences 1 and 2 are fully supported by node 1 in retrieval context, which directly provides the recharge time and sensor details."
+        }
+      }
+    },
+    {
+      "id": "q4",
+      "question": "What programming languages are used for FleetCore backend services and on-robot embedded firmware?",
+      "actual_output": "FleetCore backend services are written in **Python 3.12**, and on-robot embedded firmware is written in **Rust**.",
+      "expected_output": "FleetCore backend services are written in Python 3.12, and on-robot embedded firmware is written in Rust.",
+      "sources": [
+        "eval/corpus/engineering_handbook.md",
+        "eval/corpus/company_overview.md",
+        "eval/corpus/security_policy.md"
+      ],
+      "metrics": {
+        "FaithfulnessMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because there are no contradictions, meaning the actual output is fully faithful to the retrieval context. Great job!"
+        },
+        "AnswerRelevancyMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because the actual output is fully relevant to the input, with no irrelevant statements, so it cannot be higher and is already at the maximum."
+        },
+        "ContextualPrecisionMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because the first node directly provides the answer with 'Python 3.12' for FleetCore backend services and 'Rust' for on-robot embedded firmware, and all irrelevant nodes are ranked below it\u2014great retrieval ordering!"
+        },
+        "ContextualRecallMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because sentence 1 of the expected output is fully supported by node 1 in retrieval context, which states both the Python 3.12 backend and Rust embedded firmware details."
+        }
+      }
+    },
+    {
+      "id": "q5",
+      "question": "How many approving reviews are required to merge to main, and what is the response SLA for a Severity P1 incident?",
+      "actual_output": "Merging to `main` requires at least **2 approving reviews** from engineers on the owning team. For a **Severity P1** production incident, the on-call engineer must acknowledge and begin triage within **15 minutes**.",
+      "expected_output": "At least 2 approving reviews are required to merge to main, and the on-call engineer must acknowledge and begin triage for a Severity P1 incident within 15 minutes.",
+      "sources": [
+        "eval/corpus/engineering_handbook.md",
+        "eval/corpus/helios_v4_specs.txt",
+        "eval/corpus/security_policy.md"
+      ],
+      "metrics": {
+        "FaithfulnessMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because there are no contradictions, so the actual output is fully aligned with the retrieval context. Great job!"
+        },
+        "AnswerRelevancyMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because the response is fully relevant to the input, with no irrelevant statements and no issues preventing a perfect score."
+        },
+        "ContextualPrecisionMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because the relevant nodes are perfectly ranked above the irrelevant ones: the first node addresses the Severity P1 response SLA and the second states the required approving reviews, while the unrelated third and fourth nodes are correctly placed lower."
+        },
+        "ContextualRecallMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because both sentences in the expected output are fully supported by node(s) in retrieval context: sentence 1 by node 2 and sentence 2 by node 1."
+        }
+      }
+    },
+    {
+      "id": "q6",
+      "question": "How many days per week can Helios Robotics employees work remotely, and which days are in-office core days?",
+      "actual_output": "Employees may work remotely up to 3 days per week. Tuesday and Thursday are designated in-office core days.",
+      "expected_output": "Employees may work remotely up to 3 days per week, with Tuesday and Thursday designated as in-office core days.",
+      "sources": [
+        "eval/corpus/leave_and_benefits.txt",
+        "eval/corpus/security_policy.md",
+        "eval/corpus/engineering_handbook.md",
+        "eval/corpus/company_overview.md"
+      ],
+      "metrics": {
+        "FaithfulnessMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because there are no contradictions, indicating the actual output is perfectly faithful to the retrieval context."
+        },
+        "AnswerRelevancyMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because the output is completely relevant, directly answering the question about remote work days and in-office core days without any irrelevant information."
+        },
+        "ContextualPrecisionMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because the relevant first node directly answers the remote-work and in-office core-days question, while all irrelevant nodes are ranked lower, giving perfect contextual precision."
+        },
+        "ContextualRecallMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because sentence 1 of the expected output is fully supported by node 1 in retrieval context, which states the remote-work allowance and Tuesday/Thursday in-office core days. Great match!"
+        }
+      }
+    },
+    {
+      "id": "q7",
+      "question": "What is the annual learning stipend and how many days of paid annual vacation do employees receive?",
+      "actual_output": "The annual learning stipend is $2,400 USD, and full-time employees receive 26 business days of paid annual vacation per calendar year.",
+      "expected_output": "Each employee receives an annual learning stipend of $2,400 USD and 26 business days of paid annual vacation per calendar year.",
+      "sources": [
+        "eval/corpus/leave_and_benefits.txt",
+        "eval/corpus/security_policy.md"
+      ],
+      "metrics": {
+        "FaithfulnessMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because there are no contradictions\u2014the actual output is fully faithful to the retrieval context. Excellent work!"
+        },
+        "AnswerRelevancyMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because the output directly addresses both parts of the question\u2014the annual learning stipend and paid annual vacation days\u2014with no irrelevant statements."
+        },
+        "ContextualPrecisionMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because the first two retrieval contexts directly cover the annual learning stipend and paid vacation, and the irrelevant nodes about log retention and security controls are ranked below them\u2014great ranking!"
+        },
+        "ContextualRecallMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because sentence 1 in the expected output is fully supported by node 1 in retrieval context, which explicitly includes both the $2,400 USD learning stipend and 26 business days of paid annual vacation\u2014great match!"
+        }
+      }
+    },
+    {
+      "id": "q8",
+      "question": "What MFA method is required for production FleetCore access, and how long are security audit logs retained?",
+      "actual_output": "Hardware FIDO2 security keys are required for production FleetCore access, and security audit logs are retained for **365 days**.",
+      "expected_output": "Hardware FIDO2 security keys are required for production FleetCore access, and security audit logs are retained for 365 days.",
+      "sources": [
+        "eval/corpus/security_policy.md",
+        "eval/corpus/engineering_handbook.md"
+      ],
+      "metrics": {
+        "FaithfulnessMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because there are no contradictions; the actual output is fully faithful to the retrieval context."
+        },
+        "AnswerRelevancyMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because the output is fully relevant to the input, with no irrelevant statements; excellent job staying focused and addressing exactly what was asked."
+        },
+        "ContextualPrecisionMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because the first and second retrieval-context nodes directly answer both parts with quotes like 'requires hardware FIDO2 security keys' and 'retained for 365 days,' while the third and fourth nodes are irrelevant and correctly ranked lower. Excellent ranking precision!"
+        },
+        "ContextualRecallMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because both sentences in the expected output are fully supported by the node(s) in retrieval context: sentence 1 is matched by node 1 and sentence 2 by node 2\u2014great recall!"
+        }
+      }
+    }
+  ]
+}
