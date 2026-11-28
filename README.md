@@ -77,6 +77,8 @@ The repository includes a sample corpus, reference Q&A dataset, and a DeepEval e
 
 - `eval/corpus/` — 5 sample `.txt` and `.md` documents about a fictional company (Helios Robotics) containing distinct, verifiable facts.
 - `eval/dataset.json` — 8 evaluation questions with expected reference answers and `expected_sources` paths.
+- `eval/corpus/fastapi-docs/` — 4 larger FastAPI documentation files (`index.md`, `python-types.md`, `alternatives.md`, `release-notes.md`) for evaluating retrieval on a larger, noisier corpus.
+- `eval/dataset_fastapi.json` — 16 harder evaluation questions (single-doc, multi-section, multi-doc, needle-in-haystack, and unanswerable) with a baseline report saved in `eval/report_fastapi.json`.
 - `eval/evaluate.py` — runs the dataset through the configured `RagPipeline` and computes `Faithfulness`, `AnswerRelevancy`, `ContextualPrecision`, and `ContextualRecall` via `deepeval` using your configured OpenAI-compatible LLM endpoint (`LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY`) as the judge model.
 
 To try the pipeline on the included sample corpus:
@@ -107,6 +109,13 @@ Optional flags:
 - `--threshold <float>` — pass/fail score threshold (default: `0.5`)
 - `--limit <int>` — evaluate only the first `N` questions
 - `--output <path>` — save the full per-question and summary JSON report (e.g. `python eval/evaluate.py --output eval/report.json`)
+
+To run the larger FastAPI benchmark against an isolated ChromaDB directory:
+
+```bash
+CHROMA_DIR=./.chroma_fastapi python -m simple_rag ingest ./eval/corpus/fastapi-docs
+CHROMA_DIR=./.chroma_fastapi python eval/evaluate.py --dataset eval/dataset_fastapi.json --output eval/report_fastapi.json
+```
 
 ## Development
 

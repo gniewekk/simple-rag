@@ -15,8 +15,8 @@ env/
 .env.*
 !.env.example
 
-# Local vector database (ChromaDB persistence directory)
-.chroma/
+# Local vector database (ChromaDB persistence directories)
+.chroma*/
 
 # Test and tooling caches
 .pytest_cache/
