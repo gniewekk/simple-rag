@@ -18,15 +18,20 @@ env/
 # Local vector database (ChromaDB persistence directories)
 .chroma*/
 
-# Test and tooling caches
+# Test, evaluation, and tooling caches
 .pytest_cache/
 .coverage
+.coverage.*
+coverage.xml
 htmlcov/
 .mypy_cache/
 .ruff_cache/
+.deepeval/
 
 # Editors and OS files
 .idea/
 .vscode/
+.cursor/
 *.swp
 .DS_Store
+Thumbs.db
