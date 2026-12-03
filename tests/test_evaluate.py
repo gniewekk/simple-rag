@@ -12,6 +12,7 @@ import pytest
 pytest.importorskip("deepeval")
 
 from eval.evaluate import (
+    CollectedCase,
     OpenAICompatibleJudge,
     collect_test_cases,
     evaluate_cases,
@@ -19,7 +20,7 @@ from eval.evaluate import (
     load_dataset,
 )
 from simple_rag.generator import Generator
-from simple_rag.models import ConfigError, Document
+from simple_rag.models import ConfigError, Document, TokenUsage
 from simple_rag.pipeline import RagPipeline
 from simple_rag.retriever import Retriever
 from simple_rag.splitter import CharacterSplitter
@@ -77,15 +78,57 @@ def test_collect_test_cases_uses_retriever_and_generator() -> None:
     ]
     cases = collect_test_cases(pipeline, dataset)
     assert len(cases) == 1
-    case_id, test_case, sources = cases[0]
-    assert case_id == "q1"
-    assert test_case.input == "When was Helios Robotics founded?"
-    assert test_case.actual_output == "Helios Robotics was founded in 2019."
-    assert test_case.expected_output == "In 2019 in Gdansk, Poland."
-    assert test_case.retrieval_context == [
+    collected = cases[0]
+    assert collected.case_id == "q1"
+    assert collected.test_case.input == "When was Helios Robotics founded?"
+    assert collected.test_case.actual_output == "Helios Robotics was founded in 2019."
+    assert collected.test_case.expected_output == "In 2019 in Gdansk, Poland."
+    assert collected.test_case.retrieval_context == [
         "Helios Robotics was founded in 2019 in Gdansk, Poland."
     ]
-    assert sources == ["company_overview.md"]
+    assert collected.sources == ["company_overview.md"]
+    assert collected.latency_ms["retrieval"] >= 0
+    assert collected.latency_ms["generation"] >= 0
+    assert collected.latency_ms["total"] >= 0
+    assert collected.token_usage is None
+
+
+def test_collect_test_cases_captures_llm_token_usage() -> None:
+    embedder = FakeEmbedder()
+    store = InMemoryVectorStore()
+    splitter = CharacterSplitter(chunk_size=200, chunk_overlap=0)
+    retriever = Retriever(embedder=embedder, store=store, top_k=2)
+
+    class UsageLLM(FakeLLM):
+        def __init__(self) -> None:
+            super().__init__(answer="42")
+            self.last_usage: TokenUsage | None = None
+
+        def complete(self, prompt: str) -> str:
+            self.last_usage = TokenUsage(
+                prompt_tokens=100, completion_tokens=15, total_tokens=115
+            )
+            return super().complete(prompt)
+
+    docs = [Document(text="The answer is 42.", metadata={"source": "guide.md"})]
+    pipeline = RagPipeline(
+        loader=lambda _: docs,
+        splitter=splitter,
+        embedder=embedder,
+        store=store,
+        retriever=retriever,
+        generator=Generator(llm=UsageLLM()),
+    )
+    pipeline.ingest("ignored")
+
+    cases = collect_test_cases(
+        pipeline, [{"id": "q1", "question": "What is the answer?", "reference": "42"}]
+    )
+    assert cases[0].token_usage == {
+        "prompt_tokens": 100,
+        "completion_tokens": 15,
+        "total_tokens": 115,
+    }
 
 
 def test_collect_test_cases_requires_generator() -> None:
@@ -105,7 +148,8 @@ def test_collect_test_cases_requires_generator() -> None:
 
 def test_openai_compatible_judge_passes_config_and_json_mode() -> None:
     fake_response = SimpleNamespace(
-        choices=[SimpleNamespace(message=SimpleNamespace(content='{"ok": true}'))]
+        choices=[SimpleNamespace(message=SimpleNamespace(content='{"ok": true}'))],
+        usage=SimpleNamespace(prompt_tokens=80, completion_tokens=20, total_tokens=100),
     )
     mock_client = MagicMock()
     mock_client.chat.completions.create.return_value = fake_response
@@ -131,6 +175,12 @@ def test_openai_compatible_judge_passes_config_and_json_mode() -> None:
     )
     assert judge.get_model_name() == "deepseek-chat"
     assert result == '{"ok": true}'
+    assert judge.usage_summary() == {
+        "prompt_tokens": 80,
+        "completion_tokens": 20,
+        "total_tokens": 100,
+        "calls": 1,
+    }
     mock_client.chat.completions.create.assert_called_once_with(
         model="deepseek-chat",
         messages=[{"role": "user", "content": "Evaluate this"}],
@@ -153,19 +203,77 @@ class _StubMetric:
 
 
 def test_evaluate_cases_and_format_summary() -> None:
-    test_case = SimpleNamespace(
-        input="Q1?",
-        actual_output="Answer 1",
-        expected_output="Ref 1",
+    case1 = CollectedCase(
+        case_id="q1",
+        test_case=SimpleNamespace(
+            input="Q1?",
+            actual_output="Answer 1",
+            expected_output="Ref 1",
+        ),
+        sources=["doc.md"],
+        latency_ms={"retrieval": 10.0, "generation": 190.0, "total": 200.0},
+        token_usage={
+            "prompt_tokens": 100,
+            "completion_tokens": 20,
+            "total_tokens": 120,
+        },
+    )
+    case2 = CollectedCase(
+        case_id="q2",
+        test_case=SimpleNamespace(
+            input="Q2?",
+            actual_output="Answer 2",
+            expected_output="Ref 2",
+        ),
+        sources=["doc.md"],
+        latency_ms={"retrieval": 20.0, "generation": 380.0, "total": 400.0},
+        token_usage={
+            "prompt_tokens": 200,
+            "completion_tokens": 40,
+            "total_tokens": 240,
+        },
     )
     metric = _StubMetric(score=0.85, passed=True, reason="Grounded")
+    judge_usage = {
+        "prompt_tokens": 500,
+        "completion_tokens": 80,
+        "total_tokens": 580,
+        "calls": 8,
+    }
 
-    report = evaluate_cases([("q1", test_case, ["doc.md"])], [metric])
-    assert report["num_cases"] == 1
+    report = evaluate_cases([case1, case2], [metric], judge_usage=judge_usage)
+    assert report["num_cases"] == 2
     assert report["summary"]["_StubMetric"] == 0.85
     assert report["cases"][0]["metrics"]["_StubMetric"]["passed"] is True
+    assert report["cases"][0]["latency_ms"]["total"] == 200.0
+    assert report["cases"][0]["token_usage"]["total_tokens"] == 120
+
+    perf = report["performance"]
+    assert perf["latency_ms"] == {
+        "avg_retrieval": 15.0,
+        "avg_generation": 285.0,
+        "avg_total": 300.0,
+        "p50_total": 300.0,
+        "p95_total": 390.0,
+        "total": 600.0,
+    }
+    assert perf["tokens"]["generation"] == {
+        "prompt_tokens": 300,
+        "completion_tokens": 60,
+        "total_tokens": 360,
+        "avg_total_tokens": 180.0,
+    }
+    assert perf["tokens"]["judge"] == judge_usage
 
     summary_text = format_summary(report)
-    assert "Evaluated 1 question(s)." in summary_text
+    assert "Evaluated 2 question(s)." in summary_text
     assert "_StubMetric: 0.8500" in summary_text
-    assert "[q1]" in summary_text
+    assert "Response Latency:" in summary_text
+    assert "avg total: 300.00 ms" in summary_text
+    assert "Token Usage:" in summary_text
+    assert (
+        "generation: 360 total (300 prompt, 60 completion, avg 180.0/question)"
+        in summary_text
+    )
+    assert "judge: 580 total (500 prompt, 80 completion, 8 calls)" in summary_text
+    assert "[q1] _StubMetric=0.85 | 200.0ms | 120 tok (100p/20c)" in summary_text
