@@ -30,6 +30,15 @@ class RetrievedChunk:
 
 
 @dataclass(frozen=True)
+class TokenUsage:
+    """Token counts reported by an LLM completion call."""
+
+    prompt_tokens: int
+    completion_tokens: int
+    total_tokens: int
+
+
+@dataclass(frozen=True)
 class Answer:
     """A generated answer and the unique sources of its context chunks."""
 

@@ -1,7 +1,9 @@
+from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 
 from simple_rag.interfaces import LLMClient
 from simple_rag.llm_client import OpenAIChatClient
+from simple_rag.models import TokenUsage
 
 
 def make_response(content: str | None) -> MagicMock:
@@ -53,3 +55,19 @@ def test_complete_returns_empty_string_when_content_is_missing():
         client = OpenAIChatClient(model="llama3", api_key="secret")
 
         assert client.complete("my prompt") == ""
+        assert client.last_usage is None
+
+
+def test_complete_records_token_usage_when_present():
+    response = make_response("the answer")
+    response.usage = SimpleNamespace(
+        prompt_tokens=120, completion_tokens=30, total_tokens=150
+    )
+    with patch("simple_rag.llm_client.OpenAI") as ctor:
+        ctor.return_value.chat.completions.create.return_value = response
+        client = OpenAIChatClient(model="gpt-4o-mini", api_key="secret")
+
+        assert client.complete("my prompt") == "the answer"
+        assert client.last_usage == TokenUsage(
+            prompt_tokens=120, completion_tokens=30, total_tokens=150
+        )
