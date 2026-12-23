@@ -16,6 +16,8 @@ Tested with [DeepEval](https://docs.confident-ai.com/) (pass threshold `0.50`) u
 
 Raw JSON reports: [`eval/report.json`](eval/report.json) (small 6 KB test set, 8 questions) and [`eval/report_fastapi.json`](eval/report_fastapi.json) (801 KB of FastAPI docs, 16 questions).
 
+*Note: `AnswerRelevancy`, `ContextualPrecision`, and `ContextualRecall` averages exclude `unanswerable` questions.*
+
 On the tiny 6 KB set, plain vector search handles pretty much everything. On the FastAPI docs (most of which is a 742 KB `release-notes.md`), faithfulness stays at 100% because the prompt tells the model to say it doesn't know when context is missing, while retrieval precision and recall drop:
 
 - Version-specific questions get tripped up by similar strings (asking when Python 3.9 support was dropped pulls in Python 3.8 chunks instead).

@@ -2,9 +2,9 @@
   "num_cases": 16,
   "summary": {
     "FaithfulnessMetric": 1.0,
-    "AnswerRelevancyMetric": 0.8281,
-    "ContextualPrecisionMetric": 0.6753,
-    "ContextualRecallMetric": 0.6667
+    "AnswerRelevancyMetric": 0.8988,
+    "ContextualPrecisionMetric": 0.7718,
+    "ContextualRecallMetric": 0.7619
   },
   "cases": [
     {
@@ -474,7 +474,8 @@
           "passed": false,
           "reason": "The score is 0.00 because sentence 1 ('I don't know') is not attributable to any node in retrieval context, and sentence 2 is also unsupported since nodes 1\u20135 only contain FastAPI/Pydantic documentation and changelog excerpts, without stating that a PostgreSQL ORM or default connection pool size is unmentioned."
         }
-      }
+      },
+      "category": "unanswerable"
     },
     {
       "id": "f16",
@@ -505,7 +506,8 @@
           "passed": false,
           "reason": "The score is 0.00 because sentence 1 ('I don't know') is a meta response not attributable to any node(s) in retrieval context, and sentence 2's claim that the documents lack information about `RateLimiter` or per-IP rate limiting is not supported by any node(s) in retrieval context; node 3 only mentions 'Middleware per router' and release notes."
         }
-      }
+      },
+      "category": "unanswerable"
     }
   ]
 }
