@@ -279,7 +279,9 @@ def test_evaluate_cases_and_format_summary() -> None:
     assert "[q1] _StubMetric=0.85 | 200.0ms | 120 tok (100p/20c)" in summary_text
 
 
-def test_evaluate_cases_excludes_unanswerable_from_retrieval_and_relevancy_avg() -> None:
+def test_evaluate_cases_excludes_unanswerable_from_retrieval_and_relevancy_avg() -> (
+    None
+):
     class _PerCaseMetric:
         def __init__(self, scores: dict[str, float]) -> None:
             self._scores = scores
@@ -311,7 +313,9 @@ def test_evaluate_cases_excludes_unanswerable_from_retrieval_and_relevancy_avg()
 
     answerable = CollectedCase(
         case_id="q1",
-        test_case=SimpleNamespace(input="Q1?", actual_output="A1", expected_output="R1"),
+        test_case=SimpleNamespace(
+            input="Q1?", actual_output="A1", expected_output="R1"
+        ),
         sources=["doc.md"],
         latency_ms={"retrieval": 1.0, "generation": 1.0, "total": 2.0},
         category="single_doc_detail",
