@@ -277,3 +277,70 @@ def test_evaluate_cases_and_format_summary() -> None:
     )
     assert "judge: 580 total (500 prompt, 80 completion, 8 calls)" in summary_text
     assert "[q1] _StubMetric=0.85 | 200.0ms | 120 tok (100p/20c)" in summary_text
+
+
+def test_evaluate_cases_excludes_unanswerable_from_retrieval_and_relevancy_avg() -> (
+    None
+):
+    class _PerCaseMetric:
+        def __init__(self, scores: dict[str, float]) -> None:
+            self._scores = scores
+            self.score = 0.0
+            self.reason = "ok"
+
+        def measure(self, test_case: object) -> None:
+            self.score = self._scores[test_case.input]  # type: ignore[attr-defined]
+
+        def is_successful(self) -> bool:
+            return self.score >= 0.5
+
+    class _Faithfulness(_PerCaseMetric):
+        pass
+
+    class _AnswerRelevancy(_PerCaseMetric):
+        pass
+
+    class _ContextualPrecision(_PerCaseMetric):
+        pass
+
+    class _ContextualRecall(_PerCaseMetric):
+        pass
+
+    _Faithfulness.__name__ = "FaithfulnessMetric"
+    _AnswerRelevancy.__name__ = "AnswerRelevancyMetric"
+    _ContextualPrecision.__name__ = "ContextualPrecisionMetric"
+    _ContextualRecall.__name__ = "ContextualRecallMetric"
+
+    answerable = CollectedCase(
+        case_id="q1",
+        test_case=SimpleNamespace(
+            input="Q1?", actual_output="A1", expected_output="R1"
+        ),
+        sources=["doc.md"],
+        latency_ms={"retrieval": 1.0, "generation": 1.0, "total": 2.0},
+        category="single_doc_detail",
+    )
+    unanswerable = CollectedCase(
+        case_id="q2",
+        test_case=SimpleNamespace(
+            input="Q2?", actual_output="I don't know", expected_output="I don't know"
+        ),
+        sources=["doc.md"],
+        latency_ms={"retrieval": 1.0, "generation": 1.0, "total": 2.0},
+        category="unanswerable",
+    )
+
+    metrics = [
+        _Faithfulness({"Q1?": 1.0, "Q2?": 0.5}),
+        _AnswerRelevancy({"Q1?": 0.8, "Q2?": 0.0}),
+        _ContextualPrecision({"Q1?": 0.6, "Q2?": 0.0}),
+        _ContextualRecall({"Q1?": 0.9, "Q2?": 0.0}),
+    ]
+    report = evaluate_cases([answerable, unanswerable], metrics)
+    assert report["summary"] == {
+        "FaithfulnessMetric": 0.75,
+        "AnswerRelevancyMetric": 0.8,
+        "ContextualPrecisionMetric": 0.6,
+        "ContextualRecallMetric": 0.9,
+    }
+    assert "excludes 1 unanswerable case(s)" in format_summary(report)

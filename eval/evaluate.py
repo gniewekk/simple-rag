@@ -37,6 +37,14 @@ from simple_rag.pipeline import RagPipeline, build_pipeline
 
 DEFAULT_DATASET_PATH = Path("eval/dataset.json")
 DEFAULT_THRESHOLD = 0.5
+UNANSWERABLE_CATEGORY = "unanswerable"
+UNANSWERABLE_EXCLUDED_METRICS = frozenset(
+    {
+        "AnswerRelevancyMetric",
+        "ContextualPrecisionMetric",
+        "ContextualRecallMetric",
+    }
+)
 
 
 class OpenAICompatibleJudge(DeepEvalBaseLLM):
@@ -158,6 +166,7 @@ class CollectedCase:
     sources: list[str]
     latency_ms: dict[str, float]
     token_usage: dict[str, int] | None = None
+    category: str | None = None
 
 
 def _percentile(values: list[float], pct: float) -> float:
@@ -233,6 +242,7 @@ def collect_test_cases(
                 sources=answer.sources,
                 latency_ms=latency_ms,
                 token_usage=token_usage,
+                category=item.get("category"),
             )
         )
     return cases
@@ -275,6 +285,7 @@ def evaluate_cases(
 
     for case in cases:
         metric_scores: dict[str, dict[str, Any]] = {}
+        is_unanswerable = case.category == UNANSWERABLE_CATEGORY
         for metric in metrics:
             metric.measure(case.test_case)
             name = metric.__class__.__name__
@@ -284,7 +295,8 @@ def evaluate_cases(
                 "passed": bool(metric.is_successful()),
                 "reason": metric.reason,
             }
-            totals.setdefault(name, []).append(score)
+            if not (is_unanswerable and name in UNANSWERABLE_EXCLUDED_METRICS):
+                totals.setdefault(name, []).append(score)
 
         retrieval_times.append(case.latency_ms["retrieval"])
         generation_times.append(case.latency_ms["generation"])
@@ -295,18 +307,19 @@ def evaluate_cases(
             gen_total_tokens += case.token_usage["total_tokens"]
             gen_usage_cases += 1
 
-        results.append(
-            {
-                "id": case.case_id,
-                "question": case.test_case.input,
-                "actual_output": case.test_case.actual_output,
-                "expected_output": case.test_case.expected_output,
-                "sources": case.sources,
-                "latency_ms": case.latency_ms,
-                "token_usage": case.token_usage,
-                "metrics": metric_scores,
-            }
-        )
+        entry: dict[str, Any] = {
+            "id": case.case_id,
+            "question": case.test_case.input,
+            "actual_output": case.test_case.actual_output,
+            "expected_output": case.test_case.expected_output,
+            "sources": case.sources,
+            "latency_ms": case.latency_ms,
+            "token_usage": case.token_usage,
+            "metrics": metric_scores,
+        }
+        if case.category is not None:
+            entry["category"] = case.category
+        results.append(entry)
 
     summary = {
         name: round(sum(scores) / len(scores), 4) if scores else 0.0
@@ -354,6 +367,14 @@ def format_summary(report: dict[str, Any]) -> str:
     ]
     for metric_name, avg_score in report["summary"].items():
         lines.append(f"  - {metric_name}: {avg_score:.4f}")
+    unanswerable_count = sum(
+        1 for c in report["cases"] if c.get("category") == UNANSWERABLE_CATEGORY
+    )
+    if unanswerable_count:
+        lines.append(
+            f"  (excludes {unanswerable_count} unanswerable case(s) from "
+            "AnswerRelevancy / ContextualPrecision / ContextualRecall)"
+        )
 
     perf = report.get("performance")
     if perf:

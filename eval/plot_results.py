@@ -1,4 +1,4 @@
-"""Generate raw monochrome/accent SVG evaluation charts from DeepEval JSON reports."""
+"""Generate clean light/dark SVG evaluation charts from DeepEval JSON reports."""
 
 from __future__ import annotations
 
@@ -22,29 +22,46 @@ METRICS: list[tuple[str, str]] = [
 THEMES: dict[str, dict[str, str]] = {
     "light": {
         "bg": "#ffffff",
-        "border": "#111111",
-        "text": "#111111",
-        "muted": "#555555",
-        "grid": "#e4e4e7",
-        "axis": "#111111",
-        "threshold": "#c92a2a",
-        "bar_helios": "#18181b",
-        "bar_fastapi": "#d9480f",
+        "text": "#1f2328",
+        "muted": "#656d76",
+        "grid": "#e8ecef",
+        "axis": "#d0d7de",
+        "threshold": "#9a6700",
+        "bar_helios": "#475569",
+        "bar_fastapi": "#2563eb",
     },
     "dark": {
         "bg": "#0d1117",
-        "border": "#30363d",
         "text": "#e6edf3",
         "muted": "#8b949e",
         "grid": "#21262d",
-        "axis": "#6e7681",
-        "threshold": "#f85149",
-        "bar_helios": "#e6edf3",
-        "bar_fastapi": "#f0883e",
+        "axis": "#30363d",
+        "threshold": "#d29922",
+        "bar_helios": "#94a3b8",
+        "bar_fastapi": "#58a6ff",
     },
 }
 
-FONT_MONO = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace"
+FONT_SANS = (
+    "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', "
+    "Helvetica, Arial, sans-serif"
+)
+
+
+def _rounded_bar(x: float, y: float, w: float, h: float, r: float, fill: str) -> str:
+    """Horizontal bar with a subtle rounded right edge and flat left edge."""
+    if w <= 0:
+        return ""
+    r = min(r, w / 2, h / 2)
+    d = (
+        f"M {x:.1f},{y:.1f} "
+        f"L {x + w - r:.1f},{y:.1f} "
+        f"Q {x + w:.1f},{y:.1f} {x + w:.1f},{y + r:.1f} "
+        f"L {x + w:.1f},{y + h - r:.1f} "
+        f"Q {x + w:.1f},{y + h:.1f} {x + w - r:.1f},{y + h:.1f} "
+        f"L {x:.1f},{y + h:.1f} Z"
+    )
+    return f'  <path d="{d}" fill="{fill}"/>'
 
 
 def build_svg(
@@ -52,14 +69,14 @@ def build_svg(
     fastapi: dict[str, Any],
     theme_name: str = "light",
 ) -> str:
-    """Render a stark horizontal bar chart comparing Helios and FastAPI scores."""
+    """Render a clean grouped horizontal bar chart comparing baseline scores."""
     t = THEMES[theme_name]
-    width, height = 660, 300
+    width, height = 700, 324
 
-    chart_x = 228
-    chart_w = 360
-    plot_top = 66
-    plot_bottom = 264
+    chart_x = 176
+    chart_w = 450
+    plot_top = 74
+    plot_bottom = 266
 
     parts: list[str] = [
         (
@@ -67,20 +84,28 @@ def build_svg(
             f'viewBox="0 0 {width} {height}" role="img" '
             f'aria-label="simple-rag DeepEval baseline results">'
         ),
+        f'  <rect width="{width}" height="{height}" rx="8" fill="{t["bg"]}"/>',
         (
-            f'  <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" '
-            f'fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1"/>'
+            f'  <text x="24" y="34" font-family="{FONT_SANS}" font-size="16" '
+            f'font-weight="600" fill="{t["text"]}">Baseline RAG evaluation</text>'
         ),
         (
-            f'  <text x="20" y="30" font-family="{FONT_MONO}" font-size="14" '
-            f'font-weight="700" fill="{t["text"]}">DeepEval baseline</text>'
-        ),
-        (
-            f'  <text x="20" y="48" font-family="{FONT_MONO}" font-size="10.5" '
+            f'  <text x="24" y="54" font-family="{FONT_SANS}" font-size="12" '
             f'fill="{t["muted"]}">'
-            "all-MiniLM-L6-v2 | chunk=1000/200 | top_k=4 | threshold=0.50</text>"
+            "DeepEval · all-MiniLM-L6-v2 · chunk 1000/200 · top_k 4</text>"
         ),
     ]
+
+    # Inline legend (top right)
+    legend_y = 30
+    parts.extend(
+        [
+            f'  <rect x="448" y="{legend_y - 8}" width="10" height="10" rx="2" fill="{t["bar_helios"]}"/>',
+            f'  <text x="464" y="{legend_y + 1}" font-family="{FONT_SANS}" font-size="11.5" fill="{t["muted"]}">Helios (n=8)</text>',
+            f'  <rect x="552" y="{legend_y - 8}" width="10" height="10" rx="2" fill="{t["bar_fastapi"]}"/>',
+            f'  <text x="568" y="{legend_y + 1}" font-family="{FONT_SANS}" font-size="11.5" fill="{t["muted"]}">FastAPI (n=16*)</text>',
+        ]
+    )
 
     # Vertical gridlines & x-axis labels
     for pct in (0, 25, 50, 75, 100):
@@ -88,34 +113,40 @@ def build_svg(
         if pct == 0:
             stroke = t["axis"]
             dash = ""
+            lw = "1"
         elif pct == 50:
             stroke = t["threshold"]
-            dash = ' stroke-dasharray="4 3"'
+            dash = ' stroke-dasharray="3 3" stroke-opacity="0.7"'
+            lw = "1"
         else:
             stroke = t["grid"]
             dash = ""
+            lw = "1"
 
         parts.append(
             f'  <line x1="{gx:.1f}" y1="{plot_top}" x2="{gx:.1f}" '
-            f'y2="{plot_bottom}" stroke="{stroke}" stroke-width="1"{dash}/>'
+            f'y2="{plot_bottom}" stroke="{stroke}" stroke-width="{lw}"{dash}/>'
         )
         label_color = t["threshold"] if pct == 50 else t["muted"]
         parts.append(
             f'  <text x="{gx:.1f}" y="{plot_bottom + 18}" text-anchor="middle" '
-            f'font-family="{FONT_MONO}" font-size="10.5" fill="{label_color}">'
+            f'font-family="{FONT_SANS}" font-size="11" fill="{label_color}">'
             f"{pct}%</text>"
         )
 
-    # Bottom axis line
+    # Subtle threshold caption above the 50% line
+    tx = chart_x + 0.5 * chart_w
     parts.append(
-        f'  <line x1="{chart_x}" y1="{plot_bottom}" x2="{chart_x + chart_w}" '
-        f'y2="{plot_bottom}" stroke="{t["axis"]}" stroke-width="1"/>'
+        f'  <text x="{tx:.1f}" y="{plot_top - 6}" text-anchor="middle" '
+        f'font-family="{FONT_SANS}" font-size="10" fill="{t["threshold"]}">'
+        "pass threshold</text>"
     )
 
-    # Metric groups with direct row labels (no legend)
-    block_start_y = 76
-    block_step = 48
-    bar_h = 14
+    # Metric rows
+    block_start_y = 84
+    block_step = 46
+    bar_h = 12
+    bar_gap = 4
 
     for idx, (metric_key, label) in enumerate(METRICS):
         by = block_start_y + idx * block_step
@@ -123,30 +154,30 @@ def build_svg(
         f_val = float(fastapi["summary"][metric_key])
 
         parts.append(
-            f'  <text x="20" y="{by + 20}" font-family="{FONT_MONO}" font-size="11.5" '
-            f'font-weight="700" fill="{t["text"]}">{escape(label)}</text>'
+            f'  <text x="{chart_x - 16}" y="{by + bar_h + 6:.1f}" text-anchor="end" '
+            f'font-family="{FONT_SANS}" font-size="12.5" font-weight="500" '
+            f'fill="{t["text"]}">{escape(label)}</text>'
         )
 
         rows = (
-            ("helios", h_val, t["bar_helios"], by),
-            ("fastapi", f_val, t["bar_fastapi"], by + 18),
+            (h_val, t["bar_helios"], by),
+            (f_val, t["bar_fastapi"], by + bar_h + bar_gap),
         )
-        for row_label, val, color, ry in rows:
+        for val, color, ry in rows:
             bw = max(val * chart_w, 0.0)
+            parts.append(_rounded_bar(chart_x, ry, bw, bar_h, 2.5, color))
             parts.append(
-                f'  <text x="{chart_x - 10}" y="{ry + 10.5:.1f}" text-anchor="end" '
-                f'font-family="{FONT_MONO}" font-size="10.5" fill="{t["muted"]}">'
-                f"{row_label}</text>"
-            )
-            parts.append(
-                f'  <rect x="{chart_x}" y="{ry}" width="{bw:.1f}" '
-                f'height="{bar_h}" fill="{color}"/>'
-            )
-            parts.append(
-                f'  <text x="{width - 18}" y="{ry + 10.5:.1f}" text-anchor="end" '
-                f'font-family="{FONT_MONO}" font-size="11" font-weight="700" '
+                f'  <text x="{chart_x + bw + 8:.1f}" y="{ry + bar_h - 2:.1f}" '
+                f'font-family="{FONT_SANS}" font-size="11" font-weight="500" '
                 f'fill="{t["text"]}">{val * 100:.1f}%</text>'
             )
+
+    # Minimal footnote
+    parts.append(
+        f'  <text x="24" y="{height - 16}" font-family="{FONT_SANS}" font-size="10.5" '
+        f'fill="{t["muted"]}">'
+        "*Excludes 2 unanswerable FastAPI questions from Answer Relevancy, Contextual Precision, and Contextual Recall (n=14).</text>"
+    )
 
     parts.append("</svg>\n")
     return "\n".join(parts)
